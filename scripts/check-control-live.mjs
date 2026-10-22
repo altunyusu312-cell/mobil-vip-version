@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const input=await new Promise(resolve=>{let value='';const finish=()=>{process.stdin.removeListener('data',onData);if(process.stdin.isTTY)process.stdin.setRawMode(false);process.stdin.pause();resolve(value);};const onData=chunk=>{value+=chunk;if(/[\n\r]/.test(value))finish();};if(process.stdin.isTTY)process.stdin.setRawMode(true);process.stdin.setEncoding('utf8');process.stdin.on('data',onData);process.stdin.once('end',finish);process.stdin.resume();console.log('Ready for hidden service test input.');});
+const {key}=JSON.parse(input);
+const base='https://gokturk-mobil-api.blithemole256.chatgpt.site';
+let response=await fetch(base+'/api/mobile/bootstrap');assert.equal(response.status,200);const bootstrap=await response.json();assert.ok(Array.isArray(bootstrap.records));
+assert.equal((await fetch(base+'/api/admin/state')).status,401);
+assert.equal((await fetch(base+'/api/mobile/reports')).status,404);
+assert.equal((await fetch(base+'/api/mobile/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'x',description:'short'})})).status,400);
+response=await fetch(base+'/api/admin/state',{headers:{Authorization:'Bearer '+key}});assert.equal(response.status,200);const state=await response.json();assert.ok(Array.isArray(state.reports));
+response=await fetch(base+'/api/admin/upstream',{headers:{Authorization:'Bearer '+key}});assert.equal(response.status,200);const upstream=await response.json();assert.ok(Array.isArray(upstream.posts));
+const privateResponse=await fetch('https://gokturk-yonetim.blithemole256.chatgpt.site/',{redirect:'manual'});assert.ok([302,303,307,401].includes(privateResponse.status)||((await privateResponse.text()).includes('signin-with-chatgpt')));
+console.log('Live checks OK: public bootstrap, private data protection, report validation, service authentication, news source connection and private panel sign-in. No production records created.');

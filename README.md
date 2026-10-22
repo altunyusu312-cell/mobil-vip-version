@@ -1,22 +1,52 @@
-# Göktürk — iOS 1.2.0
+# Göktürk Dergisi — tüm proje
 
-Android ile aynı haber arayüzünü kullanan Capacitor iOS projesi.
+Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel mobil sürüm 1.2.0 (5).
 
-22 Ekim 2026: Xcode simülatör derlemesi, gerçek cihaz arşivi, IPA paketlemesi ve 10 ses/açılış testi başarılı.
+## Klasörler
 
-[Başarılı derleme ve indirme](https://github.com/altunyusu312-cell/mobil-vip-version/actions/runs/39749767578)
+- `index.html`, `assets/`, `src/`: güncel mobil arayüz, tema, splash, sesli haber ve panel bağlantısı.
+- `android/`: Capacitor Android projesi ve yerel konuşma servisi.
+- `ios/`: Capacitor iOS projesi ve yerel konuşma eklentisi.
+- `admin-site/`: özel erişimli web yönetim paneli, içerik düzenleme, çöp kutusu ve ihbar yönetimi.
+- `mobile-api-site/`: mobil bootstrap, içerik ve ihbar API'si.
+- `tests/`, `scripts/`: doğrulamalar, web paketleme ve önizleme araçları.
+- `pulse/`: önceki Expo prototipi; güncel mağaza paketinin kaynağı kökteki Capacitor projesidir.
 
-## Ücretsiz Apple hesabıyla kurulum
+## iOS — Mac
 
-1. Derleme sayfasında **Artifacts → Gokturk-iOS** çıktısını indirip ZIP'i açın.
-2. Windows'a [resmi Sideloadly](https://sideloadly.io/) uygulamasını kurun ve iPhone'u USB ile bağlayın.
-3. `Gokturk-iOS-Unsigned.ipa` dosyasını seçip kendi ücretsiz Apple hesabınızla imzalayıp yükleyin.
-4. iPhone isterse geliştiriciye güvenin ve Geliştirici Modu'nu açın.
+Node.js 22 veya üzeri ve Xcode 26 veya üzeri gerekir.
 
-Bu IPA imzasızdır; Safari'den dosyaya dokunmak doğrudan kurmaz. Ücretsiz hesapla imza yaklaşık 7 gün geçerlidir ve yenilenmelidir. Apple parolası veya doğrulama kodunu depoya eklemeyin. TestFlight/App Store dağıtımı için Apple Developer üyeliği gerekir. Fiziksel iPhone'da kurulum ve kullanım henüz test edilmedi.
+```sh
+npm ci
+npm run sync:ios
+npm run open:ios
+```
 
-Ayrıntılar: [iOS kurulumu](IOS_KURULUM.md).
+Xcode'da `App` hedefinin Signing & Capabilities bölümünde kendi Team hesabınızı seçin. İmza ve üyelik koşulları için [iOS kurulum rehberine](IOS_KURULUM.md) bakın.
 
-## Yeniden derleme
+## Android
 
-**Actions → Build iOS → Run workflow**. Mac satın almanız veya Apple imzalama bilgilerini GitHub'a eklemeniz gerekmez. GitHub hesabının macOS Actions kullanım sınırları geçerlidir.
+JDK 21 ve Android SDK kurulu olmalıdır. Makinenizde `JAVA_HOME` ve SDK yolunu Android Studio üzerinden veya yerel `android/local.properties` dosyasıyla yapılandırın.
+
+```sh
+npm ci
+npm run sync
+npm run open:android
+```
+
+Yayın imzası için mevcut Android anahtarını ve `android/keystore.properties` dosyasını güvenli bir yoldan aktarın. Bu dosyalar Git'te bulunmaz. Yayınlanmış uygulamayı güncellerken mevcut imzalama kimliğini koruyun.
+
+## Yönetim paneli ve API
+
+Kurulum, ortam değişkenleri ve çalışan adresler [ADMIN-PANEL.md](ADMIN-PANEL.md) içindedir. İki servisin bağımlılıkları kendi klasörlerinde kurulur. Veritabanı şeması ve migration dosyaları kaynaklarda bulunur; canlı veritabanı, ihbar fotoğrafları ve sunucu sırları Git'e kopyalanmaz. Canlı servislerin gizli değerleri mevcut barındırma ortamında kalır.
+
+## Kontroller
+
+```sh
+node --test tests/audio.test.mjs tests/admin-bridge.test.mjs tests/catalog.test.mjs tests/control.test.mjs
+npm run check:ios
+```
+
+`check:ios` öncesinde `npm run sync:ios` yapılmalıdır. Windows'taki dosya kontrolleri Xcode derlemesinin yerine geçmez. `.github/workflows/build-ios.yml` gerçek macOS derlemesi ve kişisel imzalama için imzasız IPA üretir.
+
+Yerel şifreler, imzalama anahtarları, makineye özel ayarlar, bağımlılıklar, üretilmiş APK/IPA ve geçici çalışma dosyaları `.gitignore` ile dışarıda tutulur. Ekran görüntüleri ve kullanım belgeleri depoya dahildir.

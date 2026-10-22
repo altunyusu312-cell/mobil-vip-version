@@ -1,0 +1,432 @@
+[
+  {
+    "id": "app:venue:v1",
+    "kind": "venue",
+    "external_id": "app:v1",
+    "title": "Yalın Brasserie & Lounge",
+    "body": "Arcadium Life II, İstanbul Cad. No:26, Göktürk",
+    "category": "Restoran & Kafe",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "Arcadium Life II, İstanbul Cad. No:26, Göktürk",
+      "phone": "02123224455",
+      "rating": "4.9"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:venue:v2",
+    "kind": "venue",
+    "external_id": "app:v2",
+    "title": "Minoa Books & Coffee Göktürk",
+    "body": "Cumhuriyet Cad. No:8, Göktürk",
+    "category": "Gurme Kafe",
+    "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "Cumhuriyet Cad. No:8, Göktürk",
+      "phone": "02123221234",
+      "rating": "4.8"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:venue:v3",
+    "kind": "venue",
+    "external_id": "app:v3",
+    "title": "Kemer Country Orman Evi",
+    "body": "Atlıspor Cad. Kemer Country Club, Kemerburgaz",
+    "category": "Doğa & Izgara",
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "Atlıspor Cad. Kemer Country Club, Kemerburgaz",
+      "phone": "02122397010",
+      "rating": "4.9"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:venue:v4",
+    "kind": "venue",
+    "external_id": "app:v4",
+    "title": "Arcadium Estetik & Diş Polikliniği",
+    "body": "Arcadium Çarşısı Kat:2, Göktürk",
+    "category": "Ağız & Diş Sağlığı",
+    "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "Arcadium Çarşısı Kat:2, Göktürk",
+      "phone": "02123228899",
+      "rating": "5.0"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:venue:v5",
+    "kind": "venue",
+    "external_id": "app:v5",
+    "title": "Göktürk Hayvan Hastanesi & Poliklinik",
+    "body": "İstanbul Cad. Çamlık Mevkii, Göktürk",
+    "category": "7/24 Acil & Bakım",
+    "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "İstanbul Cad. Çamlık Mevkii, Göktürk",
+      "phone": "02123227700",
+      "rating": "4.9"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:venue:v6",
+    "kind": "venue",
+    "external_id": "app:v6",
+    "title": "Kemerburgaz Botanik Bahçe & Peyzaj",
+    "body": "Mithatpaşa Cad. No:45, Kemerburgaz",
+    "category": "Botanik & Peyzaj",
+    "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=300&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "venue",
+    "metadata": {
+      "address": "Mithatpaşa Cad. No:45, Kemerburgaz",
+      "phone": "02123601515",
+      "rating": "4.8"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s1",
+    "kind": "story",
+    "external_id": "app:s1",
+    "title": "Ümit Öner: 20 Yıllık Basın Serüvenimiz ve Yayıncılık Vizyonumuz",
+    "body": "Göktürk Dergisi olarak çeyrek asra yaklaşan seçkin yayıncılık, cemiyet ve medya yolculuğumuzda yanımızda olan tüm okurlarımıza teşekkür ederiz.",
+    "category": "ÖZEL DOSYA",
+    "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "20. Yıl Özel",
+      "news_id": 2,
+      "action": "news",
+      "cta_text": "Röportajı Oku"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s2",
+    "kind": "story",
+    "external_id": "app:s2",
+    "title": "34. Sayı Çıktı: İş Dünyası ve Yaşamın En Seçkin Dosyaları",
+    "body": "Özel röportajlar, iş dünyası liderleri ve sonbahar stil rehberi şimdi dijital e-dergide yayında.",
+    "category": "YENİ SAYI",
+    "image": "https://images.unsplash.com/photo-1544717305-2782549b5136?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "E-Dergi 34",
+      "news_id": 7,
+      "action": "magazine",
+      "cta_text": "E-Dergide Oku"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s3",
+    "kind": "story",
+    "external_id": "app:s3",
+    "title": "Açık Hava Kültür, Sanat & Yaşam Festivalleri Başladı",
+    "body": "Akustik konserler, gurme sokak lezzetleri ve çağdaş sanat buluşmalarıyla hafta sonu dopdolu geçecek.",
+    "category": "CEMİYET & YAŞAM",
+    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "Festival",
+      "news_id": 4,
+      "action": "news",
+      "cta_text": "Etkinliği İncele"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s4",
+    "kind": "story",
+    "external_id": "app:s4",
+    "title": "Şehrin Yeni Buluşma Noktaları ve Lezzet Durakları",
+    "body": "İtalyan trattorialarından artisan kahvecilere bu ay mutlaka denemeniz gereken seçkin adresler.",
+    "category": "GASTRONOMİ",
+    "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "Gurme Rota",
+      "news_id": 5,
+      "action": "venue",
+      "cta_text": "Mekan Rehberine Git"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s5",
+    "kind": "story",
+    "external_id": "app:s5",
+    "title": "Sonbaharda Doğa Kaçamakları ve Yürüyüş Rotaları",
+    "body": "Metropolün gürültüsünden uzakta, yeşillikler içinde temiz hava ve dinginlik dolu rotalar.",
+    "category": "LIFESTYLE",
+    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "Doğa & Yaşam",
+      "news_id": 8,
+      "action": "news",
+      "cta_text": "Rotayı Gör"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:story:s6",
+    "kind": "story",
+    "external_id": "app:s6",
+    "title": "Ekim Ayı Seçkin Sergi & Sahne Sanatları Takvimi",
+    "body": "Tiyatro temsilleri, klasik müzik resitalleri ve çağdaş heykel sergileri ajandası yayında.",
+    "category": "AJANDA",
+    "image": "https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=1080&q=85",
+    "url": "",
+    "status": "published",
+    "placement": "story",
+    "metadata": {
+      "label": "Kültür Sanat",
+      "news_id": 9,
+      "action": "news",
+      "cta_text": "Ajandayı İncele"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:notification:notif-1",
+    "kind": "notification",
+    "external_id": "app:notif-1",
+    "title": "Hasdal - Göktürk Yolu Trafik Yoğunluğu ve Şerit Bakımı",
+    "body": "Hasdal kavşağı bağlantı viyadüğünde yürütülen asfalt yenileme çalışması sebebiyle trafik akışı kontrollü sağlanmaktadır. Kemerburgaz alternatif güzergahını kullanabilirsiniz.",
+    "category": "Son Dakika",
+    "image": "https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "notification",
+    "metadata": {
+      "type": "breaking",
+      "action": "toast"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:notification:notif-2",
+    "kind": "notification",
+    "external_id": "app:notif-2",
+    "title": "Bu Gece Göktürk'te Nöbetçi: Yeni Göktürk Eczanesi",
+    "body": "İstanbul Caddesi No:32 adresindeki eczane sabaha kadar kesintisiz nöbetçi hizmet vermektedir. Acil reçeteleriniz için açık.",
+    "category": "Nöbetçi Eczane",
+    "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "notification",
+    "metadata": {
+      "type": "pharmacy",
+      "action": "pharmacy"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:notification:notif-3",
+    "kind": "notification",
+    "external_id": "app:notif-3",
+    "title": "Kemerburgaz Kent Ormanı Bahar Etkinlikleri Takvimi Açıklandı",
+    "body": "Bu hafta sonu çocuk açık hava atölyeleri, doğa yürüyüşü rotaları ve gölet çevresi spor aktiviteleri başlıyor.",
+    "category": "Göktürk Yaşam",
+    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "notification",
+    "metadata": {
+      "type": "local",
+      "action": "feed"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:notification:notif-4",
+    "kind": "notification",
+    "external_id": "app:notif-4",
+    "title": "Göktürk Dergisi & Gazetesi Yeni Sayısı Dijitalde Yayında!",
+    "body": "Bölgenin önde gelen isimleriyle özel röportajlar, gurme mekan rehberi ve kültür-sanat sayfaları okurlarla buluştu.",
+    "category": "E-Dergi",
+    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80",
+    "url": "",
+    "status": "published",
+    "placement": "notification",
+    "metadata": {
+      "type": "magazine",
+      "action": "magazine"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:0",
+    "kind": "emergency",
+    "external_id": "app:0",
+    "title": "Göktürk Jandarma Karakolu",
+    "body": "Asayiş & Güvenlik Hattı",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "02123221100"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:1",
+    "kind": "emergency",
+    "external_id": "app:1",
+    "title": "Eyüpsultan Zabıta Müdürlüğü",
+    "body": "Zabıta & Çevre Şikayet",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "02124401500"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:2",
+    "kind": "emergency",
+    "external_id": "app:2",
+    "title": "Göktürk Aile Sağlığı Merkezi",
+    "body": "Birinci Basamak Sağlık",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "02123224050"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:3",
+    "kind": "emergency",
+    "external_id": "app:3",
+    "title": "İSKİ Arıza & Su Kesintisi",
+    "body": "Su ve Kanalizasyon Hattı",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "185"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:4",
+    "kind": "emergency",
+    "external_id": "app:4",
+    "title": "BEDAŞ Elektrik Arıza",
+    "body": "Elektrik Kesintisi İhbar",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "186"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  },
+  {
+    "id": "app:emergency:5",
+    "kind": "emergency",
+    "external_id": "app:5",
+    "title": "İGDAŞ Doğalgaz Acil",
+    "body": "24 Saat Acil Müdahale",
+    "category": "",
+    "image": "",
+    "url": "",
+    "status": "published",
+    "placement": "emergency",
+    "metadata": {
+      "phone": "187"
+    },
+    "created_at": "2026-10-21T00:00:00.000Z",
+    "updated_at": "2026-10-21T00:00:00.000Z",
+    "_source": true
+  }
+]

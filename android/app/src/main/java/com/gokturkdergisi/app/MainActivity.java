@@ -1,0 +1,27 @@
+package com.gokturkdergisi.app;
+
+import com.getcapacitor.BridgeActivity;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import androidx.core.splashscreen.SplashScreen;
+
+public class MainActivity extends BridgeActivity {
+    @Override public void onCreate(Bundle state) {
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        final long started = SystemClock.uptimeMillis();
+        registerPlugin(NewsSpeechPlugin.class);
+        super.onCreate(state);
+        boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        if (getBridge() != null) getBridge().getWebView().setBackgroundColor(Color.parseColor(dark ? "#141715" : "#F6F5F1"));
+        // Wait only for the local page's first load, with a bounded fallback.
+        splash.setKeepOnScreenCondition(() -> SystemClock.uptimeMillis() - started < 1500
+            && getBridge() != null && getBridge().getWebView().getProgress() < 100);
+        splash.setOnExitAnimationListener(provider -> {
+            if (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                provider.getView().animate().alpha(0f).setDuration(180).withEndAction(provider::remove).start();
+            } else provider.remove();
+        });
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Göktürk</string>
+    <string name="title_activity_main">Göktürk</string>
+    <string name="package_name">com.gokturkdergisi.app</string>
+    <string name="custom_url_scheme">com.gokturkdergisi.app</string>
+</resources>

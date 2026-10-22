@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launch_background">#F6F5F1</color>
+    <color name="launch_ink">#202522</color>
+    <bool name="light_system_bars">true</bool>
+</resources>
