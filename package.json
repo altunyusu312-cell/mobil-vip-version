@@ -1,0 +1,40 @@
+{
+  "name": "gokturk-dergisi-mobile",
+  "version": "1.0.0",
+  "description": "Göktürk Dergisi Resmi Mobil Haber Uygulaması",
+  "main": "index.html",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "sync": "npm run prepare:web && node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "sync:ios": "npm run prepare:web && node node_modules/@capacitor/cli/bin/capacitor sync ios",
+    "open:ios": "node node_modules/@capacitor/cli/bin/capacitor open ios",
+    "check:ios": "node scripts/check-ios.mjs",
+    "test:audio": "node --test tests/audio.test.mjs",
+    "open:android": "node node_modules/@capacitor/cli/bin/capacitor open android"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "news",
+    "gokturk",
+    "android",
+    "ios",
+    "mobile"
+  ],
+  "author": "Ümit Öner Medya Grubu",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/cli": "8.5.2",
+    "@capacitor/core": "8.5.2",
+    "@capacitor/geolocation": "8.2.4",
+    "@capacitor/ios": "8.5.2",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/status-bar": "8.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.14"
+  }
+}

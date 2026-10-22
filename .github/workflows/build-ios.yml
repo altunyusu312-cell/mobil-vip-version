@@ -1,0 +1,87 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'ios/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package*.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Prepare web assets and iOS plugins
+        run: npm run sync:ios
+      - name: Test audio playback flows and launch behavior
+        run: npm run test:audio
+      - name: Check Xcode and property lists
+        run: |
+          npm run check:ios
+          xcodebuild -version
+          plutil -lint ios/App/App/Info.plist
+      - name: Build for iOS Simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios/App/build/simulator \
+            CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --sequesterRsrc --keepParent \
+            ios/App/build/simulator/Build/Products/Debug-iphonesimulator/App.app \
+            Gokturk-iOS-Simulator.zip
+      - name: Archive unsigned device build
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath ios/App/build/Gokturk-unsigned.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          ditto -c -k --sequesterRsrc --keepParent \
+            ios/App/build/Gokturk-unsigned.xcarchive \
+            Gokturk-iOS-Unsigned-Archive.zip
+      - name: Package device IPA for personal signing
+        run: |
+          set -euo pipefail
+          node scripts/package-ios-ipa.mjs \
+            ios/App/build/Gokturk-unsigned.xcarchive/Products/Applications/App.app \
+            Gokturk-iOS-Unsigned.ipa
+          shasum -a 256 Gokturk-iOS-Unsigned.ipa > Gokturk-iOS-Unsigned.ipa.sha256
+          cp IOS_KURULUM.md iOS-Kurulum.md
+          {
+            echo '### iPhone için imzasız IPA hazır'
+            echo 'Gokturk-iOS-Unsigned.ipa kişisel Apple hesabıyla ayrıca imzalanmalıdır.'
+            echo 'Bu çıktı TestFlight sürümü değildir ve dosyaya dokunarak kurulamaz.'
+            echo 'Windows kurulum adımları indirilen iOS-Kurulum.md dosyasındadır.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gokturk-iOS
+          path: |
+            Gokturk-iOS-Simulator.zip
+            Gokturk-iOS-Unsigned-Archive.zip
+            Gokturk-iOS-Unsigned.ipa
+            Gokturk-iOS-Unsigned.ipa.sha256
+            iOS-Kurulum.md
+          if-no-files-found: error
+          retention-days: 14
