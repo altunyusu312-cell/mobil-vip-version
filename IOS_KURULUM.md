@@ -16,7 +16,7 @@ Xcode'da **App** şemasını ve bir iPhone simülatörünü seçip Run'a basın.
 
 ## Windows üzerinden bulut derlemesi
 
-Kaynaklar GitHub'a gönderildiğinde `.github/workflows/build-ios.yml` macOS üzerinde çalışır. Actions içinden **Build iOS → Run workflow** ile de başlatılabilir. Bu hazırlık sırasında kod GitHub'a gönderilmemiş ve bulut derlemesi başlatılmamıştır.
+Kaynaklar GitHub'a gönderildiğinde `.github/workflows/build-ios.yml` macOS üzerinde çalışır. Actions içinden **Build iOS → Run workflow** ile de başlatılabilir. Kaynaklar `altunyusu312-cell/mobil-vip-version` özel deposuna gönderildi ve ilk bulut derlemesi başarıyla tamamlandı.
 
 Başarılı çalışmanın çıktıları:
 
@@ -55,6 +55,8 @@ TestFlight/App Store dağıtımı için Apple Developer hesabı, uygulama kaydı
 `src/native-adapter.js` yerel bağlantıları içerir. `npm run prepare:web`, bu dosyayı paketleyip web ve `www` dosyalarını eşitler; iOS eşitlemesi bu adımı otomatik çalıştırır. Web değişikliklerinden sonra `npm run sync:ios` çalıştırın.
 
 ## Doğrulama durumu
+
+22 Ekim 2026 tarihinde 1.2.0 (5) sürümünün gerçek Xcode bulut derlemesi tamamlandı: [başarılı GitHub Actions çalışması](https://github.com/altunyusu312-cell/mobil-vip-version/actions/runs/39749767578). Simülatör derlemesi, fiziksel cihaz için imzasız arşiv, IPA paketlemesi ve 10 ses/açılış testi başarılı. Kaynak commit: `0d24ac6c36103c35be5eada854df65b464ab981f`. Bu sonuç cihazda kurulum veya kullanım testinin tamamlandığı anlamına gelmez.
 
 Windows'ta proje oluşturma, iOS eşitlemesi, JavaScript paketleme ve XML/asset bütünlüğü kontrol edilebilir. Xcode derlemesi ve iPhone testleri Mac gerektirir; bu adımların başarısı yerel eşitleme sonucundan çıkarılamaz. Bildirim tercihleri mevcut arayüzdedir; APNs üzerinden gerçek push bildirim servisi bu çalışmanın parçası değildir.
 
