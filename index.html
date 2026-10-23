@@ -3829,6 +3829,7 @@
           </div>
 
           <div class="settings-section"><div class="settings-section-title">GÖRÜŞLERİNİZ</div><div class="settings-group"><button class="setting-item" style="width:100%;text-align:left;background:var(--surface);border:0;color:var(--text-main);" onclick="openSheet('sheet-feedback')"><div class="setting-left"><span class="setting-icon icon-about" aria-hidden="true">✎</span><div><div class="setting-title">Öneri ve Şikâyet</div><div class="setting-subtitle">Uygulamayı birlikte geliştirelim</div></div></div><span aria-hidden="true">›</span></button></div></div>
+<div class="settings-section"><div class="settings-section-title">TELEFON BİLDİRİMLERİ</div><div class="settings-group" style="padding:18px;"><p id="push-status" class="library-caption">Bildirim ayarı yükleniyor…</p><button id="push-toggle" class="feedback-submit" onclick="toggleAppPush()">Bildirimleri aç</button></div></div>
 <!-- Section 4: Kurumsal & İletişim -->
           <div class="settings-section">
             <div class="settings-section-title">KURUMSAL & YAYIN İLKELERİ</div>
@@ -4386,10 +4387,10 @@
             <div class="consent-card-row">
               <div style="flex:1;">
                 <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
-                  <strong style="color:var(--text-main); font-size:13px;">3. Son Dakika Haber Bildirimleri</strong>
+                  <strong style="color:var(--text-main); font-size:13px;">3. Uygulama İçi Duyurular</strong>
                 </div>
                 <p style="font-size:11.5px; color:var(--text-muted); margin:0; line-height:1.4;">
-                  Göktürk bölgesi ve ulusal acil haber duyurularının cihazınıza anlık bildirim olarak ulaştırılmasını sağlar.
+                  Uygulama içi duyuru tercihinizi saklar. Telefonunuza uzaktan anlık bildirim gönderimi bu sürümde sunulmaz.
                 </p>
               </div>
               <div style="flex-shrink:0; padding-top:2px;">
@@ -4451,11 +4452,11 @@
             <strong style="color:var(--text-main);">2. Toplanan Veriler ve Kullanım Amacı</strong><br/>
             • <strong>Cihaz ve Yerel Bellek (Local Storage):</strong> Uygulamada seçtiğiniz karanlık/aydınlık tema tercihleri ve kaydettiğiniz haberler yalnızca kendi cihazınızda yerel olarak saklanır. Sunucularımıza kimlik bilgisi gönderilmez.<br/>
             • <strong>Konum Verisi:</strong> "Bize Bildir" sekmesinde canlı GPS konumu eklemek istediğinizde, yalnızca sizin açık rızanız ve izninizle anlık koordinat alınır; arka planda sürekli konum takibi kesinlikle YAPILMAZ.<br/>
-            • <strong>İçerik Görüntüleme & Hit Sayımı:</strong> Haberlerin okunma sayısı, herhangi bir kişisel kimlik ilişkilendirilmeden yalnızca anonim sayaç mantığıyla işlenir.
+            • <strong>İçerik Görüntüleme & Hit Sayımı:</strong> Yalnızca analitik izni verdiğinizde haber okunma sayacı isteği gönderilir. İzni Profil → Gizlilik Tercihleri bölümünden kapatabilirsiniz. İsteklerde haber numarası gönderilir; sunucu ve bağlantı sağlayıcıları teknik bağlantı bilgilerini işleyebilir.
           </div>
 
           <div style="margin-bottom:12px;">
-            <strong style="color:var(--text-main);">3. Çerezler (Cookies) ve Yerel Veri Depolama</strong><br/>
+            <strong>Başvuru mesajları:</strong> İhbar, öneri, şikâyet ve hata bildiriminde yazdığınız konu ve mesaj, varsa seçtiğiniz fotoğraf ve konum, inceleme amacıyla sunucuya kaydedilir. Yalnızca yetkili yönetim ekibi erişir. Başvurular inceleme ve gerekli takip süresince saklanır; silme talepleri iletişim adresimizden alınır.<br/><br/><strong style="color:var(--text-main);">3. Çerezler (Cookies) ve Yerel Veri Depolama</strong><br/>
             Uygulamamız kullanıcı deneyimini optimize etmek için çerez benzeri HTML5 LocalStorage teknolojisi kullanır. Bu veriler yalnızca cihazınızda tutulur ve reklam hedeflemesi amacıyla kullanılmaz.
           </div>
 
@@ -4466,7 +4467,7 @@
 
           <div style="margin-bottom:12px;">
             <strong style="color:var(--text-main);">5. Google Play Veri Güvenliği ve Veri Silme</strong><br/>
-            Google Play Data Safety standartları gereğince dilediğiniz an cihazınızdaki tüm kayıtlı haberleri, çerez tercihlerini ve yerel önbelleği Ayarlar menüsünden veya aşağıdaki buton ile sıfırlayabilirsiniz.
+            Cihazınızdaki kayıtlı haberleri, tercihleri ve önbelleği aşağıdaki butonla silebilirsiniz. Bu işlem sunucuya gönderdiğiniz ihbar, fotoğraf veya öneri/şikâyet mesajlarını silmez. Sunucudaki başvurularınızın silinmesini başvuru numarasıyla info@gokturkdergisi.com adresinden isteyebilirsiniz.
           </div>
 
           <div style="margin-bottom:12px;">
@@ -4753,6 +4754,7 @@
 
       // 13. Hit Okunma Sayacı (Beacon)
       trackHit(postId) {
+        if (!getStoredConsent()?.analytics) return;
         try {
           const body = 'reference_id=' + encodeURIComponent(postId) + '&reference_type=post';
           fetch(`${NOVA_CONFIG.host}/bigdata/hit.json`, {
@@ -7471,6 +7473,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
   </div>
 <script src="assets/library.js"></script>
 <script src="assets/feedback.js"></script>
+<script src="assets/push-ui.js"></script>
 <script src="assets/interaction.js"></script>
 <script src="assets/reader.js?v=1"></script>
 <script src="assets/audio.js?v=2" defer></script>

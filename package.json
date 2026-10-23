@@ -25,13 +25,15 @@
   "author": "Ümit Öner Medya Grubu",
   "license": "ISC",
   "dependencies": {
+    "@capacitor-firebase/messaging": "8.5.2",
     "@capacitor/android": "8.5.2",
     "@capacitor/cli": "8.5.2",
     "@capacitor/core": "8.5.2",
     "@capacitor/geolocation": "8.2.4",
     "@capacitor/ios": "8.5.2",
     "@capacitor/share": "8.0.3",
-    "@capacitor/status-bar": "8.0.4"
+    "@capacitor/status-bar": "8.0.4",
+    "firebase": "12.6.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

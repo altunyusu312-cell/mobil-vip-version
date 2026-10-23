@@ -7,8 +7,8 @@ const target = path.join(root, 'scratch/ios-cloud-repository');
 await stat(path.join(target, '.git'));
 const skipDirectories = new Set(['.git','node_modules','scratch','node_bin','.idea','.vercel','.agents','.codex',
   'www','.gradle','build','dist','.next','.vinext','.wrangler','.sites-runtime','outputs','work','coverage',
-  'DerivedData','xcuserdata','Pods','capacitor-cordova-android-plugins','capacitor-cordova-ios-plugins']);
-const ignoredFiles = new Set(['local.properties','keystore.properties','next-env.d.ts']);
+  'DerivedData','xcuserdata','Pods','symlinks','capacitor-cordova-android-plugins','capacitor-cordova-ios-plugins']);
+const ignoredFiles = new Set(['local.properties','keystore.properties','next-env.d.ts','google-services.json','GoogleService-Info.plist']);
 const excludedExtensions = /\.(?:apk|aab|ipa|zip|log|tsbuildinfo|jks|keystore|p12|p8|pem|key|mobileprovision)$/i;
 const skippedRelative = new Set(['android/gradle/wrapper/dists','android/app/src/main/assets/public',
   'android/app/src/main/assets/capacitor.config.json','android/app/src/main/assets/capacitor.plugins.json',
@@ -18,7 +18,7 @@ const manifest = [];
 async function copy(source, dest, relative) {
   const name = path.basename(source);
   if (skipDirectories.has(name) || ignoredFiles.has(name) || excludedExtensions.test(name) ||
-      name.startsWith('.env') || name.startsWith('.dev.vars') || name.includes('.backup.') || skippedRelative.has(relative)) return;
+      name.startsWith('.env') || name.startsWith('.dev.vars') || /service-account.*\.json$/i.test(name) || name.includes('.backup.') || skippedRelative.has(relative)) return;
   const info = await stat(source);
   if (info.isDirectory()) {
     await mkdir(dest, {recursive:true});

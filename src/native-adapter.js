@@ -1,3 +1,4 @@
+import './push-adapter.js';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
 import { Share } from '@capacitor/share';

@@ -12,7 +12,9 @@ public class MainActivity extends BridgeActivity {
         SplashScreen splash = SplashScreen.installSplashScreen(this);
         final long started = SystemClock.uptimeMillis();
         registerPlugin(NewsSpeechPlugin.class);
+        registerPlugin(NewsNotificationSettingsPlugin.class);
         super.onCreate(state);
+        NewsNotificationSettingsPlugin.ensureChannel(this);
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         if (getBridge() != null) getBridge().getWebView().setBackgroundColor(Color.parseColor(dark ? "#141715" : "#F6F5F1"));
         // Wait only for the local page's first load, with a bounded fallback.

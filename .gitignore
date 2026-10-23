@@ -52,3 +52,9 @@ ios/App/App/capacitor.config.json
 ios/App/App.xcodeproj/xcuserdata/
 ios/App/App.xcworkspace/xcuserdata/
 **/.DS_Store
+
+**/google-services.json
+**/GoogleService-Info.plist
+**/*service-account*.json
+
+ios/App/CapApp-SPM/symlinks/

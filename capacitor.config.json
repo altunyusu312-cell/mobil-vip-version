@@ -4,7 +4,9 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "android": {
-    "includePlugins": []
+    "includePlugins": [
+      "@capacitor-firebase/messaging"
+    ]
   },
   "server": {
     "androidScheme": "https",
@@ -14,5 +16,24 @@
     "contentInset": "never",
     "scrollEnabled": false,
     "preferredContentMode": "mobile"
+  },
+  "experimental": {
+    "ios": {
+      "spm": {
+        "packageOptions": {
+          "@capacitor-firebase/messaging": {
+            "symlink": true
+          }
+        }
+      }
+    }
+  },
+  "plugins": {
+    "FirebaseMessaging": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
+    }
   }
 }

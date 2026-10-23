@@ -6,5 +6,6 @@ declare namespace Cloudflare {
     GATEWAY_URL?: string;
     ADMIN_SERVICE_KEY?: string;
     NOVA_API_KEY?: string;
+    FCM_SERVICE_ACCOUNT?: string;
   }
 }

@@ -1,3 +1,4 @@
+import {sendPush} from '../../../../lib/push';
 import { env } from 'cloudflare:workers';
 import { getChatGPTUser } from '../../../chatgpt-auth';
 import { defaults, kinds, statuses, reportStatuses, clean } from '../../../../lib/control-defaults';
@@ -37,6 +38,19 @@ async function handle(request:Request, context:{params:Promise<{path:string[]}>}
         db.prepare("SELECT value FROM settings WHERE id='app'").first<{value:string}>(),
       ]);
       return json({records:combined(baseRows(),records.results),reports:reports.results,audit:audit.results,settings:{...defaults,...(setting?JSON.parse(setting.value):{})},actor,upstreamAvailable:!!env.NOVA_API_KEY});
+    }
+    if(path[0]==='push'&&request.method==='GET'){const sent=await db.prepare("SELECT id,value,updated_at FROM settings WHERE id LIKE 'push:%' ORDER BY updated_at DESC LIMIT 500").all();return json({configured:!!env.FCM_SERVICE_ACCOUNT,deliveries:sent.results.map((r:any)=>({id:r.id.slice(5),status:JSON.parse(r.value).status,updated_at:r.updated_at}))});}
+    if(path[0]==='push'&&request.method==='POST'){
+      if(!env.FCM_SERVICE_ACCOUNT)return json({error:'Firebase bağlantısı henüz yapılandırılmadı.'},503);
+      const input=await body(request);
+      const row:any=await db.prepare("SELECT * FROM records WHERE id=? AND kind='notification' AND status='published'").bind(clean(input.id,100)).first();
+      if(!row)return json({error:'Önce bildirimi kaydedip yayınlayın.'},400);
+      if(row.updated_at!==input.updated_at)return json({error:'Bildirim değişti. Listeyi yenileyin.'},409);
+      const key='push:'+row.id;
+      const claim=await db.prepare("INSERT INTO settings (id,value,updated_at) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING").bind(key,JSON.stringify({status:'sending'}),now).run();
+      if(!claim.meta.changes)return json({error:'Bu bildirim için gönderim zaten başlatıldı. Çift gönderimi önlemek için yeniden gönderilmedi.'},409);
+      try{const messageId=await sendPush(env.FCM_SERVICE_ACCOUNT,row);await db.prepare('UPDATE settings SET value=?,updated_at=? WHERE id=?').bind(JSON.stringify({status:'accepted',messageId}),now,key).run();await log('Telefon bildirimi Firebase tarafından kabul edildi',row.title);return json({ok:true,messageId});}
+      catch{await db.prepare('UPDATE settings SET value=?,updated_at=? WHERE id=?').bind(JSON.stringify({status:'unconfirmed'}),now,key).run();return json({error:'Gönderim doğrulanamadı. Çift bildirim riskinden dolayı otomatik tekrar yapılmadı. Firebase bağlantısını kontrol edin.'},502);}
     }
     if(path[0]==='catalog'&&request.method==='GET'){
       const query=new URL(request.url).searchParams;const kind=query.get('kind')||'news';
