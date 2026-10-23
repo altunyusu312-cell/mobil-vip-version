@@ -19,7 +19,7 @@ Paneli oluşturan ChatGPT hesabıyla giriş yapın. Erişim yalnızca sahibine a
 - **Uygulama ayarları:** Karşılama başlığı, vurgu rengi, iletişim bilgileri ve ihbar/sesli haber/hikâye görünürlüğünü değiştirin. Ayarlar uygulamanın sonraki açılışında alınır.
 - **İşlem geçmişi:** Yönetim işlemlerinin kimin tarafından ve ne zaman yapıldığını görüntüleyin.
 
-Güncel Android paketi **1.2.0 / sürüm kodu 5** sürümüdür. İçerik türlerinin doğru ekrana gitmesi, kaldırma ve açık uygulamada yenileme için bu APK yüklenmelidir. Uygulama görünürken yaklaşık 30 saniyede bir panel yayınlarını kontrol eder; uygulamaya geri dönünce ve akışı aşağı çekince de günceller. Eski APK'lar için önceki API yanıtı korunmuştur; yeni APK `bootstrap?v=2` kullanır. Önceden e-posta yöntemiyle gönderilmiş başvurular geriye dönük aktarılmaz. Vektör splash ve sesli haber özellikleri korunur.
+Güncel Android paketi **1.2.0 / sürüm kodu 5** sürümüdür. İçerik türlerinin doğru ekrana gitmesi, kaldırma ve açık uygulamada yenileme için bu APK yüklenmelidir. Uygulama görünürken yaklaşık 2 saniyede bir panel yayınlarını kontrol eder; uygulamaya geri dönünce ve akışı aşağı çekince de günceller. Eski APK'lar için önceki API yanıtı korunmuştur; yeni APK `bootstrap?v=2` kullanır. Önceden e-posta yöntemiyle gönderilmiş başvurular geriye dönük aktarılmaz. Vektör splash ve sesli haber özellikleri korunur.
 
 Mevcut haber sitesi yalnızca okunan bir kaynaktır. Bu paneldeki değişiklikler mobil yayın veritabanına uygulanır; haber sitesinin kendi yönetimine yazma erişimi eklenmemiştir.
 
@@ -54,3 +54,5 @@ node scripts/check-ios.mjs
 Canlı kontroller: eski/yeni bootstrap 200; anahtarsız yönetim 401. Gerçek API haberleri yerel panelde sayfalı görüntülendi, tam haber metni editörde açıldı. Yerel geçici kayıtta yayınlama, kaldırma ve geri yükleme test edildi. Canlı mobil önizlemede kaynak + panel haberleri ve 7 mekân kartı doğru yerlerde görüntülendi; etkinlikler ayrı sekmede. Üretime test kaydı eklenmedi.
 
 Windows'taki yerel Cloudflare motoru `write EOF` nedeniyle açılamadı. Yönetim ekranı aynı React bileşeniyle `scripts/preview-control.mjs` üzerinden, gerçek rota kodu ve geçici SQLite veritabanıyla kontrol edildi. Bu önizleme yalnızca loopback üzerinde çalışır ve yayın paketine dahil değildir. Canlı panelin hesap girişinden sonraki akışı sahip hesabıyla ayrıca kontrol edilmelidir. iOS kaynakları eşitlendi; Xcode derlemesi ve cihaz testi macOS gerektirir.
+
+2026-10-23: Hikâye kısa adı, düğme metni/hedefi, isimden yazar seçimi, tam biyografi yükleme, mekân puanı ve etkinlik adres/telefon alanları tamamlandı. Yeni mobil kaynaklarda yalnızca içerik değiştiğinde ekranlar yenilenir; görünür uygulama 2 saniyede bir kontrol eder, ön plana ve internete dönünce hemen kontrol eder. Kurulu eski sürümler kendi yenileme aralığını kullanır. Yeni iOS derlemesi gerekir.

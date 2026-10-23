@@ -1589,7 +1589,7 @@
       border: 1px solid var(--border);
       background: var(--surface2);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 16px;
       font-family: var(--font-body);
       outline: none;
       transition: border-color 0.2s;
@@ -3316,6 +3316,7 @@
   </style>
   <link rel="stylesheet" href="assets/editorial.css"/>
   <link rel="stylesheet" href="assets/reading.css?v=1"/>
+  <link rel="stylesheet" href="assets/library.css"/>
   <link rel="stylesheet" href="assets/audio.css?v=1"/>
   <link rel="stylesheet" href="assets/splash.css?v=2"/>
   <style>html.native-launch #splash-screen { display: none !important; }</style>
@@ -3380,7 +3381,7 @@
     <!-- Header Bar -->
     <header id="app-header">
       <div class="brand-logo-wrap" onclick="switchNavTab('home')">
-        <div class="brand-logo-mark">G</div>
+        <img class="brand-logo-mark" src="assets/app-icon.png" alt="" width="34" height="34" />
         <div class="brand-logo-text">
           <div class="brand-title">GÖKTÜRK</div>
           <div class="brand-subtitle">DERGİSİ VE GAZETESİ</div>
@@ -4091,6 +4092,7 @@
       </div>
     </div>
 
+    <div class="sheet-backdrop library-page" id="sheet-saved"><div class="bottom-sheet"><div class="sheet-header"><h3>Kaydedilenler</h3><button class="sheet-close-btn" onclick="closeSheet('sheet-saved')" aria-label="Geri dön">←</button></div><p class="library-caption">İyi bir habere yeniden dönmek için.</p><label class="library-search"><span aria-hidden="true">⌕</span><input id="saved-filter" type="search" placeholder="Kaydettiklerinde ara" aria-label="Kaydedilen haberlerde ara" oninput="renderSavedLibrary()"/></label><div class="sheet-scroll-body" id="saved-results"></div></div></div>
     <!-- Search Modal -->
     <div class="sheet-backdrop" id="sheet-search" onclick="closeSheetOnBackdrop(event, 'sheet-search')">
       <div class="bottom-sheet" style="max-height:85dvh;">
@@ -7463,6 +7465,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       </div>
     </div>
   </div>
+<script src="assets/library.js"></script>
 <script src="assets/interaction.js"></script>
 <script src="assets/reader.js?v=1"></script>
 <script src="assets/audio.js?v=2" defer></script>

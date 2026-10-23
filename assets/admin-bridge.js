@@ -5,7 +5,7 @@
   let records=[],categories=[],pending=null,lastFetch=0,loaded=false,signature='';
   const esc=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const fold=value=>String(value||'').trim().toLocaleLowerCase('tr');
-  function idOf(r){if(r.external_id&&/^\d+$/.test(r.external_id)&&['news','author','column','category'].includes(r.kind))return Number(r.external_id);if(/^[a-f0-9]{8}-/i.test(r.id||''))return 8000000000000+parseInt(r.id.slice(0,8),16);let hash=2166136261;for(const char of `${r.kind}:${r.external_id||r.id}`)hash=Math.imul(hash^char.charCodeAt(0),16777619);return 8000000000000+(hash>>>0);}
+  function idOf(r){if(r.external_id&&/^\d+$/.test(r.external_id)&&['news','magazine','author','column','category'].includes(r.kind))return Number(r.external_id);if(/^[a-f0-9]{8}-/i.test(r.id||''))return 8000000000000+parseInt(r.id.slice(0,8),16);let hash=2166136261;for(const char of `${r.kind}:${r.external_id||r.id}`)hash=Math.imul(hash^char.charCodeAt(0),16777619);return 8000000000000+(hash>>>0);}
   const live=kind=>records.filter(r=>r.kind===kind&&r.status==='published');
   const isHidden=(kind,id)=>records.some(r=>r.kind===kind&&r.status!=='published'&&(String(r.external_id)===String(id)||idOf(r)===Number(id)));
   const place=r=>r.placement||(r.category==='Manşet'?'headline':'feed');
@@ -37,7 +37,7 @@
     for(const r of live(kind)){
       const card=document.createElement('article');card.className='venue-card';
       const m=r.metadata;const image=r.image?`<div class="venue-img-wrap"><img class="venue-img" src="${esc(r.image)}" alt="" loading="lazy"></div>`:'';
-      card.innerHTML=`${image}<div class="venue-info"><span class="venue-cat">${esc(r.category|| (kind==='event'?'Etkinlik':'Rehber'))}</span><h4 class="venue-name">${esc(r.title)}</h4><p class="venue-address">${esc(kind==='venue'?(m.address||r.body):r.body)}</p>${m.date?`<p class="venue-address">${esc(m.date.replace('T',' '))}</p>`:''}<div class="venue-bottom"></div></div>`;
+      card.innerHTML=`${image}<div class="venue-info"><span class="venue-cat">${esc(r.category|| (kind==='event'?'Etkinlik':'Rehber'))}</span><h4 class="venue-name">${esc(r.title)}</h4><p class="venue-address">${esc(kind==='venue'?(m.address||r.body):r.body)}</p>${m.rating?`<p class="venue-address">Puan: ${esc(m.rating)} / 5</p>`:''}${kind==='event'&&m.address?`<p class="venue-address">${esc(m.address)}</p>`:''}${m.date?`<p class="venue-address">${esc(m.date.replace('T',' '))}</p>`:''}<div class="venue-bottom"></div></div>`;
       const actions=card.querySelector('.venue-bottom');
       if(m.phone){const a=document.createElement('a');a.className='pharmacy-action-btn call';a.href='tel:'+m.phone.replace(/[^+\d]/g,'');a.textContent='Ara';actions.append(a);}
       if(kind==='venue'){const a=document.createElement('a');a.className='pharmacy-action-btn map';a.href='https://maps.google.com/?q='+encodeURIComponent(m.address||r.title);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Harita';actions.append(a);}
@@ -57,21 +57,22 @@
   }
   async function refresh(force=false){
     if(pending)return pending;
-    if(!force&&Date.now()-lastFetch<20000)return;
+    if(!force&&Date.now()-lastFetch<1500)return;
     pending=(async()=>{try{
       const response=await fetch(`${base}/bootstrap?v=2`,{cache:'no-store',signal:AbortSignal.timeout(4500)});if(!response.ok)throw Error('API');const data=await response.json();
       const next=JSON.stringify(data);const changed=signature!==next;const wasLoaded=loaded;
       records=(Array.isArray(data.records)?data.records:[]).map(r=>({...r,metadata:typeof r.metadata==='string'?JSON.parse(r.metadata||'{}'):r.metadata||{}}));signature=next;loaded=true;lastFetch=Date.now();
       try{localStorage.setItem('gokturk_public_content',JSON.stringify(data));}catch{}
-      settings(data.settings||{});applyContent();
+      if(changed){settings(data.settings||{});applyContent();}
       if(typeof postsMap!=='undefined')for(const [id,post] of postsMap){if(isHidden(post.control_kind||'news',id))postsMap.delete(id);}
       if(changed&&wasLoaded){
         if(typeof authorsLoaded!=='undefined')authorsLoaded=false;
+        if(typeof magPostsLoaded!=='undefined')magPostsLoaded=false;
         if(typeof loadCategories==='function')void loadCategories();
         if(typeof loadNewsFeed==='function')void loadNewsFeed(true);
         if(typeof loadHeadlinesAndBreaking==='function')void loadHeadlinesAndBreaking();
         if(typeof currentActiveTab!=='undefined'&&currentActiveTab==='magazine'&&typeof loadMagazinePosts==='function')void loadMagazinePosts(false);
-        if(typeof currentActiveTab!=='undefined'&&currentActiveTab==='authors'&&typeof loadAuthors==='function')void loadAuthors();
+        if(typeof currentActiveTab!=='undefined'&&currentActiveTab==='authors'&&typeof loadAuthors==='function'){void loadAuthors().then(()=>{if(typeof currentAuthor!=='undefined'&&currentAuthor&&typeof openAuthorDetail==='function')openAuthorDetail(currentAuthor.id);});}
       }
     }catch{/* Keep the last public snapshot during an outage. */}finally{pending=null;}})();return pending;
   }
@@ -102,8 +103,9 @@
   if(typeof getAppNotifications==='function')getAppNotifications=()=>{let saved=[],dismissed=[];try{saved=JSON.parse(localStorage.getItem('gokturk_user_notifications')||'[]');dismissed=JSON.parse(localStorage.getItem('gokturk_dismissed_notifications')||'[]');}catch{}return live('notification').map(r=>{const id=(r.external_id?.replace(/^app:/,'')||r.id).replace(/[^a-zA-Z0-9_-]/g,'_');return {id,title:r.title,desc:r.body,tagText:r.category,type:r.metadata.type||'local',time:typeof formatTimeAgo==='function'?formatTimeAgo(r.updated_at):'',img:r.image,actionType:r.metadata.action||'toast',newsId:Number(r.metadata.news_id)||null,unread:saved.find(n=>n.id===id)?.unread!==false};}).filter(r=>!dismissed.includes(r.id));};
   if(typeof dismissNotification==='function'){const original=dismissNotification;dismissNotification=(id,event)=>{try{const ids=JSON.parse(localStorage.getItem('gokturk_dismissed_notifications')||'[]');localStorage.setItem('gokturk_dismissed_notifications',JSON.stringify([...new Set([...ids,id])].slice(-500)));}catch{}return original(id,event);};}
   const tabs=document.querySelector('.guide-tabs-pill');if(tabs&&!document.getElementById('gtab-events')){const button=document.createElement('button');button.id='gtab-events';button.className='guide-tab-btn';button.textContent='Etkinlikler';button.onclick=()=>switchGuideTab('events');tabs.append(button);}
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
-  if(typeof window.setInterval==='function')window.setInterval(()=>{if(!document.hidden)void refresh();},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true);});
+  window.addEventListener?.('online',()=>void refresh(true));
+  if(typeof window.setInterval==='function')window.setInterval(()=>{if(!document.hidden)void refresh();},2000);
 
   async function compress(photo){const image=new Image();image.src=photo;await image.decode();const scale=Math.min(1,1400/Math.max(image.width,image.height));const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const result=canvas.toDataURL('image/jpeg',.7);if(result.length>700000)throw new Error('Görsellerden biri çok büyük. Daha küçük bir görsel seçin.');return result;}
   handleReportSubmit=async(event)=>{

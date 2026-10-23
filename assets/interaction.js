@@ -10,7 +10,7 @@
     root.querySelectorAll('button').forEach(button => {
       if (!button.textContent.trim() && !button.getAttribute('aria-label') && button.title) button.setAttribute('aria-label', button.title);
     });
-    root.querySelectorAll('.sheet-close-btn').forEach(button => button.setAttribute('aria-label', 'Kapat'));
+    root.querySelectorAll('.sheet-close-btn').forEach(button => button.setAttribute('aria-label', button.closest('.library-page') ? 'Geri dön' : 'Kapat'));
   }
   enhanceControls(document);
   const observer = new MutationObserver(records => {
