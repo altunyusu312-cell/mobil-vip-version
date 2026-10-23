@@ -3828,7 +3828,8 @@
             </div>
           </div>
 
-          <!-- Section 4: Kurumsal & İletişim -->
+          <div class="settings-section"><div class="settings-section-title">GÖRÜŞLERİNİZ</div><div class="settings-group"><button class="setting-item" style="width:100%;text-align:left;background:var(--surface);border:0;color:var(--text-main);" onclick="openSheet('sheet-feedback')"><div class="setting-left"><span class="setting-icon icon-about" aria-hidden="true">✎</span><div><div class="setting-title">Öneri ve Şikâyet</div><div class="setting-subtitle">Uygulamayı birlikte geliştirelim</div></div></div><span aria-hidden="true">›</span></button></div></div>
+<!-- Section 4: Kurumsal & İletişim -->
           <div class="settings-section">
             <div class="settings-section-title">KURUMSAL & YAYIN İLKELERİ</div>
             <div class="settings-group">
@@ -4093,7 +4094,8 @@
     </div>
 
     <div class="sheet-backdrop library-page" id="sheet-saved"><div class="bottom-sheet"><div class="sheet-header"><h3>Kaydedilenler</h3><button class="sheet-close-btn" onclick="closeSheet('sheet-saved')" aria-label="Geri dön">←</button></div><p class="library-caption">İyi bir habere yeniden dönmek için.</p><label class="library-search"><span aria-hidden="true">⌕</span><input id="saved-filter" type="search" placeholder="Kaydettiklerinde ara" aria-label="Kaydedilen haberlerde ara" oninput="renderSavedLibrary()"/></label><div class="sheet-scroll-body" id="saved-results"></div></div></div>
-    <!-- Search Modal -->
+    <div class="sheet-backdrop library-page" id="sheet-feedback"><div class="bottom-sheet"><div class="sheet-header"><h3>Öneri ve Şikâyet</h3><button class="sheet-close-btn" onclick="closeSheet('sheet-feedback')" aria-label="Geri dön">←</button></div><p class="library-caption">Deneyiminizi paylaşın, uygulamayı birlikte iyileştirelim.</p><div class="sheet-scroll-body"><form id="feedback-form" onsubmit="submitAppFeedback(event)"><label class="feedback-field">Başvuru türü<select class="form-select" name="category" required><option value="Öneri">Öneri</option><option value="Şikâyet">Şikâyet</option><option value="Hata bildirimi">Hata bildirimi</option></select></label><label class="feedback-field">Konu<input class="form-input" name="title" required minlength="3" maxlength="180" placeholder="Kısaca konuyu yazın"/></label><label class="feedback-field">Mesajınız<textarea class="form-textarea" style="height:180px;" name="description" required minlength="20" maxlength="10000" placeholder="Neyi iyileştirebiliriz? En az 20 karakter yazın."></textarea></label><p class="library-caption">Mesajınız yalnızca yetkili yönetim ekibine iletilir. Lütfen şifre veya hassas kişisel bilgi paylaşmayın.</p><button class="feedback-submit" type="submit">Mesajı gönder</button><p id="feedback-status" role="status" aria-live="polite"></p></form></div></div></div>
+<!-- Search Modal -->
     <div class="sheet-backdrop" id="sheet-search" onclick="closeSheetOnBackdrop(event, 'sheet-search')">
       <div class="bottom-sheet" style="max-height:85dvh;">
         <div class="sheet-drag-handle"></div>
@@ -7468,6 +7470,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     </div>
   </div>
 <script src="assets/library.js"></script>
+<script src="assets/feedback.js"></script>
 <script src="assets/interaction.js"></script>
 <script src="assets/reader.js?v=1"></script>
 <script src="assets/audio.js?v=2" defer></script>

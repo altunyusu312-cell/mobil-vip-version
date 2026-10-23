@@ -43,3 +43,8 @@
 #sheet-notifications .sheet-header > div:first-of-type { min-width:0; flex:1; flex-wrap:wrap; }
 #sheet-notifications .notif-header-actions { flex-shrink:0; }
 .profile-brand-footer .profile-brand-mark { width:48px; height:48px; object-fit:contain; background:transparent; opacity:1; border-radius:12px; }
+
+.feedback-field { display:flex; flex-direction:column; gap:8px; margin-bottom:18px; font-size:13px; color:var(--text-secondary); }
+.feedback-submit { width:100%; min-height:50px; border:0; border-radius:14px; background:var(--brand); color:var(--surface); font-weight:600; cursor:pointer; }
+.feedback-submit:disabled { opacity:.6; }
+#feedback-status { font-size:13px; line-height:1.6; color:var(--text-secondary); padding-top:14px; overflow-wrap:anywhere; }

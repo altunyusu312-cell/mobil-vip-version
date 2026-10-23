@@ -22,10 +22,13 @@ async function handle(request:Request,context:{params:Promise<{path:string[]}>})
     const rows=combined(modern?baseRows():[],records.results);
     return json({settings:config,records:rows.filter((r:any)=>r.status!=='draft'||r.external_id).map((r:any)=>r.status!=='published'?{id:r.id,kind:r.kind,status:modern?r.status:'archived',external_id:r.external_id}:r),revision:rows.map((r:any)=>r.updated_at).sort().at(-1)||''});
   }
-  if(path[0]!=='reports'||request.method!=='POST')return json({error:'Endpoint bulunamadı.'},404);
-  if(!config.reportEnabled)return json({error:'İhbar alımı geçici olarak kapalı.'},403);
+  const feedback=path[0]==='feedback';
+  if((path[0]!=='reports'&&!feedback)||request.method!=='POST')return json({error:'Endpoint bulunamadı.'},404);
+  if(!feedback&&!config.reportEnabled)return json({error:'İhbar alımı geçici olarak kapalı.'},403);
   try {
-    const input=await limitedJson(request);const title=clean(input.title,180),description=clean(input.description,10000),category=clean(input.category,100)||'Genel',location=clean(input.location,400);
+    const input=await limitedJson(request);
+    if(feedback){if(!['Öneri','Şikâyet','Hata bildirimi'].includes(input.category))return json({error:'Başvuru türünü seçin.'},400);input.location='';input.photos=[];}
+    const title=clean(input.title,180),description=clean(input.description,10000),category=clean(input.category,100)||'Genel',location=clean(input.location,400);
     if(title.length<3||description.length<20)return json({error:'Başlık ve en az 20 karakterlik bir açıklama yazın.'},400);
     const window=Math.floor(Date.now()/3600000);const ip=request.headers.get('cf-connecting-ip')||'unknown';
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${env.ADMIN_SERVICE_KEY}:${window}:${ip}`));
@@ -43,7 +46,7 @@ async function handle(request:Request,context:{params:Promise<{path:string[]}>})
       if(type==='webp' && !(new TextDecoder().decode(bytes.slice(0,4))==='RIFF'&&new TextDecoder().decode(bytes.slice(8,12))==='WEBP'))throw new Error('invalid photo');
       return {bytes,type};
     });
-    const id=crypto.randomUUID(),now=new Date().toISOString(),keys:string[]=[];
+    const id=(feedback?'feedback-':'')+crypto.randomUUID(),now=new Date().toISOString(),keys:string[]=[];
     try {
       for(let i=0;i<validated.length;i++){if(!env.BUCKET)throw new Error('storage missing');const {bytes,type}=validated[i];const key=`reports/${id}/${i}.${type==='jpeg'?'jpg':type}`;await env.BUCKET.put(key,bytes,{httpMetadata:{contentType:`image/${type}`}});keys.push(key);}
       await db.prepare('INSERT INTO reports (id,title,category,location,description,photos,status,note,created_at,updated_at) VALUES (?,?,?,?,?,?,\'new\',\'\',?,?)').bind(id,title,category,location,description,JSON.stringify(keys),now,now).run();
