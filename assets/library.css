@@ -38,3 +38,8 @@
 .library-page .notif-clear-btn { min-height:44px; font-size:11px; }
 @media (min-width:700px) { .library-page .bottom-sheet { padding-inline:max(28px, calc((100% - 680px)/2)); } }
 @media (prefers-reduced-motion:reduce) { .library-page, .library-page .bottom-sheet { transition:none; } }
+
+#sheet-notifications.library-page .sheet-header { flex-direction:row; }
+#sheet-notifications .sheet-header > div:first-of-type { min-width:0; flex:1; flex-wrap:wrap; }
+#sheet-notifications .notif-header-actions { flex-shrink:0; }
+.profile-brand-footer .profile-brand-mark { width:48px; height:48px; object-fit:contain; background:transparent; opacity:1; border-radius:12px; }

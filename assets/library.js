@@ -6,6 +6,7 @@
     page.classList.add('library-page');
     const close = page.querySelector('.sheet-close-btn');
     close.textContent='←'; close.setAttribute('aria-label','Geri dön');
+    if(id==='sheet-notifications')page.querySelector('.sheet-header').prepend(close);
     const caption=document.createElement('p');caption.className='library-caption';
     caption.textContent=id==='sheet-search'?'Göktürk’te olup biteni keşfet.':'Bölgenizden gelişmeler, tek bir yerde.';
     page.querySelector('.sheet-header').after(caption);
