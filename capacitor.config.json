@@ -5,7 +5,8 @@
   "bundledWebRuntime": false,
   "android": {
     "includePlugins": [
-      "@capacitor-firebase/messaging"
+      "@capacitor-firebase/messaging",
+      "@capacitor/local-notifications"
     ]
   },
   "server": {
@@ -29,10 +30,23 @@
     }
   },
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    },
     "FirebaseMessaging": {
       "presentationOptions": [
         "alert",
         "sound"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_news",
+      "iconColor": "#b3261e",
+      "presentationOptions": [
+        "sound",
+        "banner",
+        "list"
       ]
     }
   }

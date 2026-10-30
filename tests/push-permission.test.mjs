@@ -10,7 +10,7 @@ async function setup({permission='granted',enabled=true,optedIn=true,tokenFails=
     checkPermissions:async()=>({receive:permission}),
     requestPermissions:async()=>{calls.push('permission');return {receive:permission};},
     getToken:async()=>{calls.push('token');if(tokenFails)throw Error('offline');},
-    createChannel:async()=>{},subscribeToTopic:async()=>calls.push('subscribe'),
+    createChannel:async()=>{},subscribeToTopic:async()=>calls.push('subscribe'),unsubscribeFromTopic:async()=>{},
     addListener:async()=>{},
   };
   const settings={status:async()=>{calls.push('channel');return {enabled};},openSettings:async()=>calls.push('settings')};

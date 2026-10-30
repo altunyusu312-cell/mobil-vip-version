@@ -21,6 +21,7 @@
   const cache=new Map();
   function card(n, sheet, removable=false) {
     const id=Number(n.id);if(!Number.isSafeInteger(id))return '';
+    const cached=window.GokturkOffline?.status(id),label=cached?.state==='ready'?'Çevrimdışı hazır':cached?.state==='saving'?'İndiriliyor…':cached?.state==='partial'?'Metin hazır · görseller eksik':cached?.state==='error'?'Yeniden indir':'Çevrimdışı indir';
     return `<article class="library-result"><button class="library-open" onclick="closeSheet('${sheet}'); openNewsDetail(${id})"><img src="${escHtml(getPostImg(n.image,'thumb'))}" alt="" loading="lazy" onerror="this.src='${DEFAULT_IMG}'"/><span class="library-result-copy"><small>${escHtml(getPostCategory(n))}</small><strong>${escHtml(n.name||'Haber')}</strong></span></button>${removable?`<button class="library-remove" aria-label="Kaydı kaldır: ${escHtml(n.name||'Haber')}" onclick="removeSavedItem(${id})">−</button>`:''}</article>`;
   }
   function idle() {
@@ -44,7 +45,7 @@
     Object.values(snapshots).forEach(post=>{if(post&&Number.isSafeInteger(Number(post.id))&&!postsMap.has(post.id))postsMap.set(post.id,post);});
     const rows=[...savedNewsIds].reverse().map(id=>postsMap.get(id)||snapshots[id]).filter(Boolean);
     const filtered=rows.filter(n=>(n.name||'').toLocaleLowerCase('tr').includes(q));
-    document.getElementById('saved-results').innerHTML=filtered.length?`<p class="library-count">${filtered.length} kaydedilen haber</p>`+filtered.map(n=>card(n,'sheet-saved',true)).join(''):state(q?'Eşleşen kayıt yok':'Okuma listeniz burada','Beğendiğiniz haberlerdeki kaydet simgesine dokunun. Daha sonra buradan kolayca ulaşın.','♡');
+    document.getElementById('saved-results').innerHTML=filtered.length?`<p class="library-count">${filtered.length} kaydedilen haber</p>`+filtered.map(n=>card(n,'sheet-saved',true)+`<button class="offline-download" onclick="downloadSavedArticle(${Number(n.id)})" ${window.GokturkOffline?.status(n.id)?.state==='saving'?'disabled':''}>${window.GokturkOffline?.status(n.id)?.state==='ready'?'✓ Metin ve görseller çevrimdışı hazır':window.GokturkOffline?.status(n.id)?.state==='saving'?'İndiriliyor…':window.GokturkOffline?.status(n.id)?.state==='partial'?'Metin hazır · görselleri yeniden indir':'Çevrimdışı indir / yeniden dene'}</button>`).join(''):state(q?'Eşleşen kayıt yok':'Okuma listeniz burada','Beğendiğiniz haberlerdeki kaydet simgesine dokunun. Daha sonra buradan kolayca ulaşın.','♡');
   };
   window.removeSavedItem=function(id){savedNewsIds=savedNewsIds.filter(value=>value!==id);localStorage.setItem('gokturk_saved_news',JSON.stringify(savedNewsIds));delete snapshots[id];persist();renderSavedLibrary();updateProfileStats();if(currentDetailNewsId)updateDetailSaveButton(currentDetailNewsId);};
   showSavedNews=async function(){

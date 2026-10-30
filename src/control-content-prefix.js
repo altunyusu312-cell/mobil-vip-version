@@ -9,17 +9,17 @@
   const live=kind=>records.filter(r=>r.kind===kind&&r.status==='published');
   const isHidden=(kind,id)=>records.some(r=>r.kind===kind&&r.status!=='published'&&(String(r.external_id)===String(id)||idOf(r)===Number(id)));
   const place=r=>r.placement||(r.category==='Manşet'?'headline':'feed');
-  const postOf=r=>({id:idOf(r),name:r.title,description:(r.body||'').slice(0,240),content:(r.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''),image:r.image?{original:r.image,cropped:{large:r.image,medium:r.image,thumb:r.image}}:null,categories:{0:r.category||'Göktürk'},created_at:r.created_at,updated_at:r.updated_at,url:r.url||'https://www.gokturkdergisi.com',author:{name:'Göktürk Dergisi'},control_kind:r.kind});
+  const postOf=r=>({id:idOf(r),name:r.title,description:(r.body||'').slice(0,240),content:(r.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''),image:r.image?{original:r.image,cropped:{large:r.image,medium:r.image,thumb:r.image}}:null,categories:{0:r.category||'Göktürk'},created_at:r.created_at,updated_at:r.updated_at,url:r.url||'https://www.gokturkdergisi.com',author:{name:'Göktürk Dergisi'},control_kind:r.kind,metadata:r.metadata,district:r.metadata.district||''});
   function merge(items,kind,extras=[],placement){
     const replacements=new Map(live(kind).filter(r=>r.external_id).map(r=>[String(r.external_id),r]));
     const source=(Array.isArray(items)?items:[]).filter(p=>!isHidden(kind,p.id)).map(p=>{const row=replacements.get(String(p.id));return row?postOf(row):p;}).filter(p=>!placement||!p.control_kind||live(kind).some(r=>idOf(r)===Number(p.id)&&place(r)===placement));
     return [...extras,...source].filter((p,i,list)=>list.findIndex(x=>String(x.id)===String(p.id))===i);
   }
   function settings(s){
-    if(s.welcomeTitle&&document.querySelector('.edition-heading h1'))document.querySelector('.edition-heading h1').textContent=s.welcomeTitle;
+    if(s.welcomeTitle&&document.querySelector('.edition-heading h1'))document.querySelector('.edition-heading h1').textContent=s.welcomeTitle==='Bugüne bakış'?'Gündem':s.welcomeTitle;
     if(s.tagline&&document.querySelector('.edition-eyebrow'))document.querySelector('.edition-eyebrow').textContent=s.tagline;
     if(s.appName)document.title=s.appName+' — Mobil Uygulama';
-    if(/^#[a-f0-9]{6}$/i.test(s.accentColor)){document.body.style.setProperty('--brand',s.accentColor);document.body.style.setProperty('--brand-light',s.accentColor+'10');document.body.style.setProperty('--brand-border',s.accentColor+'28');}
+    if(/^#[a-f0-9]{6}$/i.test(s.accentColor)){document.documentElement.style.setProperty('--app-accent',s.accentColor);document.documentElement.style.setProperty('--app-accent-light',s.accentColor+'10');document.documentElement.style.setProperty('--app-accent-border',s.accentColor+'28');}
     document.querySelectorAll('.stories-tray,.stories-section-heading').forEach(el=>el.style.display=s.storiesEnabled===false?'none':'');
     const audio=document.querySelector('.article-audio');if(audio)audio.style.display=s.speechEnabled===false?'none':'';
     const report=document.querySelector('.btn-submit-report');if(report){report.disabled=s.reportEnabled===false;if(report.disabled)report.textContent='İhbar alımı geçici olarak kapalı';else if(report.textContent==='İhbar alımı geçici olarak kapalı')report.textContent='İhbarı Editöre İlet';}
@@ -54,6 +54,7 @@
     if(active?.id==='gtab-venues')guide(document.getElementById('guide-section-content'),'venue');
     if(active?.id==='gtab-events')guide(document.getElementById('guide-section-content'),'event');
     if(active?.id==='gtab-emergency')guide(document.getElementById('guide-section-content'),'emergency');
+    window.dispatchEvent?.(new Event('gokturk:content'));
   }
   async function refresh(force=false){
     if(pending)return pending;
@@ -78,7 +79,7 @@
   }
   try{const cached=JSON.parse(localStorage.getItem('gokturk_public_content')||'null');if(cached?.records){records=cached.records.map(r=>({...r,metadata:r.metadata||{}}));settings(cached.settings||{});}}catch{}
   const boot=refresh(true);
-  window.GokturkControl=Object.freeze({refresh:()=>refresh(true),idOf,isHidden});
+  window.GokturkControl=Object.freeze({refresh:()=>refresh(true),idOf,isHidden,ready:()=>loaded,records:kind=>live(kind).map(r=>({...r,metadata:{...r.metadata}}))});
   function wrap(name,transform){const original=NovaAPI[name];if(!original)return;NovaAPI[name]=async(...args)=>{const localOnly=Number(args[0])>=8000000000000&&['getCategoryPosts','getAuthorArticles'].includes(name);const result=localOnly?(name==='getCategoryPosts'?{posts:[],meta:{has_more:false}}:{articles:[],meta:{has_more:false}}):await original.apply(NovaAPI,args);await boot;return transform(result,args);};}
   wrap('getLatest',(result,args)=>{const posts=merge(result.posts,'news',args[0]===1?live('news').map(postOf):[]);return {...result,posts,error:posts.length?false:result.error};});
   wrap('getHeadlines',result=>merge(result,'news',live('news').filter(r=>place(r)==='headline').map(postOf),'headline'));
@@ -100,7 +101,7 @@
   if(typeof renderGuidePharmacies==='function'){const original=renderGuidePharmacies;renderGuidePharmacies=()=>{const tab=document.querySelector('.guide-tab-btn.active');if(!tab||tab.id==='gtab-pharmacy')original();};}
   if(typeof openVenueSheet==='function')openVenueSheet=()=>{guide(document.getElementById('sheet-venue-list'),'venue');openSheet('sheet-venue');};
   if(typeof switchGuideTab==='function'){const original=switchGuideTab;switchGuideTab=tab=>{original(tab);if(tab==='events')guide(document.getElementById('guide-section-content'),'event');};}
-  if(typeof getAppNotifications==='function')getAppNotifications=()=>{let saved=[],dismissed=[];try{saved=JSON.parse(localStorage.getItem('gokturk_user_notifications')||'[]');dismissed=JSON.parse(localStorage.getItem('gokturk_dismissed_notifications')||'[]');}catch{}return live('notification').map(r=>{const id=(r.external_id?.replace(/^app:/,'')||r.id).replace(/[^a-zA-Z0-9_-]/g,'_');return {id,title:r.title,desc:r.body,tagText:r.category,type:r.metadata.type||'local',time:typeof formatTimeAgo==='function'?formatTimeAgo(r.updated_at):'',img:r.image,actionType:r.metadata.action||'toast',newsId:Number(r.metadata.news_id)||null,unread:saved.find(n=>n.id===id)?.unread!==false};}).filter(r=>!dismissed.includes(r.id));};
+  if(typeof getAppNotifications==='function')getAppNotifications=()=>{let saved=[],dismissed=[];try{saved=JSON.parse(localStorage.getItem('gokturk_user_notifications')||'[]');dismissed=JSON.parse(localStorage.getItem('gokturk_dismissed_notifications')||'[]');}catch{}return live('notification').map(r=>{const id=(r.external_id?.replace(/^app:/,'')||r.id).replace(/[^a-zA-Z0-9_-]/g,'_');return {id,title:r.title,desc:r.body,tagText:r.category,type:r.metadata.type||'local',time:typeof formatTimeAgo==='function'?formatTimeAgo(r.updated_at):'',img:r.image,actionType:r.metadata.action||'toast',newsId:Number(r.metadata.news_id)||null,topic:r.metadata.push_topic||(r.metadata.action==='magazine'?'magazine':r.metadata.action==='pharmacy'?'pharmacy':'breaking'),unread:saved.find(n=>n.id===id)?.unread!==false};}).filter(r=>!dismissed.includes(r.id));};
   if(typeof dismissNotification==='function'){const original=dismissNotification;dismissNotification=(id,event)=>{try{const ids=JSON.parse(localStorage.getItem('gokturk_dismissed_notifications')||'[]');localStorage.setItem('gokturk_dismissed_notifications',JSON.stringify([...new Set([...ids,id])].slice(-500)));}catch{}return original(id,event);};}
   const tabs=document.querySelector('.guide-tabs-pill');if(tabs&&!document.getElementById('gtab-events')){const button=document.createElement('button');button.id='gtab-events';button.className='guide-tab-btn';button.textContent='Etkinlikler';button.onclick=()=>switchGuideTab('events');tabs.append(button);}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true);});

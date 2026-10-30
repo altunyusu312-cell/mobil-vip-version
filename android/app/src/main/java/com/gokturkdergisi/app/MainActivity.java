@@ -6,6 +6,7 @@ import android.os.SystemClock;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.activity.EdgeToEdge;
 
 public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle state) {
@@ -13,7 +14,10 @@ public class MainActivity extends BridgeActivity {
         final long started = SystemClock.uptimeMillis();
         registerPlugin(NewsSpeechPlugin.class);
         registerPlugin(NewsNotificationSettingsPlugin.class);
+        registerPlugin(NewsAnalyticsPlugin.class);
+        registerPlugin(NewsCalendarPlugin.class);
         super.onCreate(state);
+        EdgeToEdge.enable(this);
         NewsNotificationSettingsPlugin.ensureChannel(this);
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         if (getBridge() != null) getBridge().getWebView().setBackgroundColor(Color.parseColor(dark ? "#141715" : "#F6F5F1"));

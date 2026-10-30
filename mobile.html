@@ -91,8 +91,10 @@
       --font-display: 'Plus Jakarta Sans', sans-serif;
       --font-numbers: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+      --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
       --header-height: 54px;
       --nav-height: 62px;
     }
@@ -426,7 +428,7 @@
     }
     .splash-bar {
       position: absolute;
-      bottom: calc(56px + env(safe-area-inset-bottom));
+      bottom: calc(56px + var(--safe-bottom));
       width: 120px;
       height: 3px;
       border-radius: 3px;
@@ -2170,7 +2172,7 @@
     .nav-tab-btn::after {
       content: '';
       position: absolute;
-      bottom: calc(var(--safe-bottom) + 3px);
+      bottom: 3px;
       width: 0;
       height: 3px;
       background: var(--brand);
@@ -2748,7 +2750,7 @@
     /* iOS Safari Install Banner */
     .ios-install-banner {
       position: fixed;
-      bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
       left: 12px;
       right: 12px;
       z-index: 99999;
@@ -3319,8 +3321,13 @@
   <link rel="stylesheet" href="assets/library.css"/>
   <link rel="stylesheet" href="assets/audio.css?v=1"/>
   <link rel="stylesheet" href="assets/splash.css?v=2"/>
+  <link rel="stylesheet" href="assets/responsive.css?v=1"/>
+  <link rel="stylesheet" href="assets/pro.css?v=1"/>
   <style>html.native-launch #splash-screen { display: none !important; }</style>
   <script src="assets/native.js" defer></script>
+<link rel="stylesheet" href="assets/community.css"/>
+<link rel="stylesheet" href="assets/word-game.css"/>
+<link rel="stylesheet" href="assets/mobile-polish.css"/>
 </head>
 
 <body>
@@ -3329,6 +3336,7 @@
     if (window.Capacitor?.isNativePlatform?.() || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) {
       document.documentElement.classList.add('native-launch');
     }
+    if (window.Capacitor?.isNativePlatform?.()) document.documentElement.classList.add('native-app');
     // Apply the saved appearance before the first frame, including the splash.
     try {
       const preference = localStorage.getItem('gokturk_theme');
@@ -3444,7 +3452,7 @@
           <span>Haberler yenileniyor...</span>
         </div>
         <div class="edition-heading">
-          <div><p class="edition-eyebrow">GÖKTÜRK'TEN HAYATA</p><h1>Bugüne bakış</h1></div>
+          <div><p class="edition-eyebrow">GÖKTÜRK'TEN HAYATA</p><h1>Gündem</h1></div>
           <time class="edition-date" id="edition-date"></time>
         </div>
         <!-- Stories / Highlights Bar -->
@@ -3793,7 +3801,7 @@
                   </div>
                   <div>
                     <div class="setting-title">Çerez ve İzin Tercihleri</div>
-                    <div class="setting-subtitle" id="profile-consent-status">KVKK & Play Store Uyumlu</div>
+                    <div class="setting-subtitle" id="profile-consent-status">Gizlilik ve ölçüm tercihleri</div>
                   </div>
                 </div>
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" class="chevron-icon"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3894,7 +3902,7 @@
           <div class="profile-brand-footer">
             <img class="profile-brand-mark" src="assets/app-icon.png" alt="Göktürk uygulama logosu" width="48" height="48"/>
             <div class="profile-brand-title">GÖKTÜRK DERGİSİ VE GAZETESİ</div>
-            <p>Ümit Öner Medya Grubu • Bağımsız Yerel Basın<br/>Sürüm 3.2 (Resmi Mobil Sürüm)</p>
+            <p>Ümit Öner Medya Grubu • Bağımsız Yerel Basın<br/>Sürüm 1.5.0</p>
           </div>
 
         </div>
@@ -4190,6 +4198,7 @@
             <div><strong>Telefon:</strong> <a href="tel:02123221545" style="color:var(--brand); text-decoration:none;">0212 322 15 45</a></div>
             <div><strong>E-Posta:</strong> <a href="mailto:info@gokturkdergisi.com" style="color:var(--brand); text-decoration:none;">info@gokturkdergisi.com</a></div>
             <div><strong>Web:</strong> <a href="https://www.gokturkdergisi.com" target="_blank" style="color:var(--brand); text-decoration:none;">www.gokturkdergisi.com</a></div>
+            <div><a href="https://gokturk-mobil-api.blithemole256.chatgpt.site/contact.html" target="_blank" rel="noopener noreferrer" style="color:var(--brand);">Yayıncı ve iletişim sayfası</a></div>
           </div>
 
           <div style="margin-bottom:14px;">
@@ -4372,12 +4381,12 @@
                   <strong style="color:var(--text-main); font-size:13px;">2. Performans ve Okunma Analitiği</strong>
                 </div>
                 <p style="font-size:11.5px; color:var(--text-muted); margin:0; line-height:1.4;">
-                  Haberlerin okunma sayılarını anonim olarak ölçümleyerek yayın kalitesini artırmamıza yardımcı olur. Kişisel kimlik ilişkilendirilmez.
+                  İzin verirseniz Google Analytics for Firebase ile kullanılan bölümleri, haber numaralarını ve teknik kullanım bilgilerini ölçeriz. Uygulama örneği kimliği işlenir; ad, mesaj, fotoğraf ve hassas konum analitiğe gönderilmez. Ayrıca yayıncı panelinde haber açılışı, kaydetme ve paylaş düğmesi kullanımı günlük cihaz/olay toplamlarına dönüştürülür. Rastgele cihaz anahtarı, haber numarası ve olay türü yayıncı servisine gönderilir; anahtarın özeti yalnızca kısa süreli tekrar sayımını önlemek için tutulur. Toplamlar 90 gün saklanır. Reklam amaçlı ölçüm kapalıdır. İzni daha sonra geri alabilirsiniz.
                 </p>
               </div>
               <div style="flex-shrink:0; padding-top:2px;">
                 <label class="ios-switch">
-                  <input type="checkbox" id="consent-toggle-analytics" checked />
+                  <input type="checkbox" id="consent-toggle-analytics" />
                   <span class="ios-slider"></span>
                 </label>
               </div>
@@ -4390,7 +4399,7 @@
                   <strong style="color:var(--text-main); font-size:13px;">3. Uygulama İçi Duyurular</strong>
                 </div>
                 <p style="font-size:11.5px; color:var(--text-muted); margin:0; line-height:1.4;">
-                  Uygulama içi duyuru tercihinizi saklar. Telefonunuza uzaktan anlık bildirim gönderimi bu sürümde sunulmaz.
+                  Uygulama içi duyuru tercihinizi saklar. Telefon bildirimlerini ayrıca Profil → Telefon Bildirimleri bölümünden açabilir, kategorilerini Size Özel bölümünden seçebilirsiniz.
                 </p>
               </div>
               <div style="flex-shrink:0; padding-top:2px;">
@@ -4452,7 +4461,7 @@
             <strong style="color:var(--text-main);">2. Toplanan Veriler ve Kullanım Amacı</strong><br/>
             • <strong>Cihaz ve Yerel Bellek (Local Storage):</strong> Uygulamada seçtiğiniz karanlık/aydınlık tema tercihleri ve kaydettiğiniz haberler yalnızca kendi cihazınızda yerel olarak saklanır. Sunucularımıza kimlik bilgisi gönderilmez.<br/>
             • <strong>Konum Verisi:</strong> "Bize Bildir" sekmesinde canlı GPS konumu eklemek istediğinizde, yalnızca sizin açık rızanız ve izninizle anlık koordinat alınır; arka planda sürekli konum takibi kesinlikle YAPILMAZ.<br/>
-            • <strong>İçerik Görüntüleme & Hit Sayımı:</strong> Yalnızca analitik izni verdiğinizde haber okunma sayacı isteği gönderilir. İzni Profil → Gizlilik Tercihleri bölümünden kapatabilirsiniz. İsteklerde haber numarası gönderilir; sunucu ve bağlantı sağlayıcıları teknik bağlantı bilgilerini işleyebilir.
+            • <strong>İzinli analitik:</strong> Android'de Google Analytics for Firebase ile ziyaret edilen bölümler, haber numaraları, oturum/teknik kullanım bilgileri ve uygulama örneği kimliği yalnızca yeni analitik izninizle işlenir. Google bağlantı bilgilerinden yaklaşık bölge bilgisi türetebilir. Mesaj, fotoğraf, arama metni ve hassas GPS konumu analitiğe eklenmez. Haber okunma sayacı da yalnızca analitik izniyle çağrılır. İzni Profil → Gizlilik Tercihleri bölümünden geri alabilirsiniz.
           </div>
 
           <div style="margin-bottom:12px;">
@@ -4462,7 +4471,7 @@
 
           <div style="margin-bottom:12px;">
             <strong style="color:var(--text-main);">4. Üçüncü Taraflarla Paylaşım</strong><br/>
-            Uygulamamız kullanıcı verilerini reklam hedeflemesi amacıyla üçüncü taraflarla paylaşmaz veya satmaz. Cihaz reklam kimliği (GAID) toplanmaz.
+            Google Analytics ve Firebase Cloud Messaging için Google; içerik ve başvuru altyapısı için barındırma hizmet sağlayıcıları teknik verileri işleyebilir. Veriler Türkiye dışında işlenebilir. Cihaz reklam kimliği toplama ve reklam kişiselleştirme kapalıdır. Telefon bildirimlerini ayrıca açıp kapatabilirsiniz. Ayrıntılı saklama ve silme bilgileri aşağıdaki tam gizlilik politikasındadır.
           </div>
 
           <div style="margin-bottom:12px;">
@@ -4484,7 +4493,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               <span>Yerel Önbelleği ve Geçmişi Temizle</span>
             </button>
-            <a href="privacy.html" target="_blank" class="pharmacy-action-btn map" style="display:flex; width:100%; padding:10px;">
+            <a href="https://gokturk-mobil-api.blithemole256.chatgpt.site/privacy.html" target="_blank" rel="noopener noreferrer" class="pharmacy-action-btn map" style="display:flex; width:100%; padding:10px;">
               <span>Resmi Gizlilik Politikası ve KVKK Metni (Tam Sayfa)</span>
             </a>
           </div>
@@ -5294,6 +5303,8 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     let pendingSheetBacks = 0;
 
     function openSheet(sheetId) {
+      const analyticsScreen = {'sheet-search':'search','sheet-notifications':'notifications','sheet-saved':'saved'}[sheetId];
+      if (analyticsScreen) window.GokturkAnalytics?.screen(analyticsScreen);
       const el = document.getElementById(sheetId);
       if (!el) return;
       if (el.classList.contains('active')) return;
@@ -5369,7 +5380,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       if (saved) {
         const swAnalytics = document.getElementById('consent-toggle-analytics');
         const swNotif = document.getElementById('consent-toggle-notif');
-        if (swAnalytics) swAnalytics.checked = !!saved.analytics;
+        if (swAnalytics) swAnalytics.checked = saved.version === '3.0' && !!saved.analytics;
         if (swNotif) swNotif.checked = !!saved.notifications;
       }
 
@@ -5398,7 +5409,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
         notifications: !!notifChoice,
         timestamp: Date.now(),
         dateStr: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }),
-        version: '1.0'
+        version: '3.0'
       };
       try {
         localStorage.setItem('gokturk_user_consent', JSON.stringify(consentData));
@@ -5406,6 +5417,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
 
       updateConsentUIStatus();
       closeSheet('sheet-consent');
+      window.dispatchEvent(new Event('gokturk:consent-changed'));
       showToast('Gizlilik ve çerez tercihleriniz kaydedildi');
     }
 
@@ -5442,7 +5454,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       const saved = getStoredConsent();
       if (saved && saved.accepted) {
         if (label) {
-          label.textContent = `Onaylandı • ${saved.dateStr || 'KVKK & Play Store Uyumlu'}`;
+          label.textContent = `Tercihler kaydedildi • ${saved.dateStr || 'Gizlilik tercihleri'}`;
           label.style.color = 'var(--brand)';
         }
         if (statBox) {
@@ -5487,14 +5499,19 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     function checkConsentOnStartup() {
       const saved = getStoredConsent();
       updateConsentUIStatus();
-      if (!saved || !saved.accepted) {
+      if (!saved || !saved.accepted || saved.version !== '3.0') {
         openConsentModal(true);
       }
     }
 
-    function clearAllAppDataAndCache() {
-      if (confirm('Uygulama önbelleği, kaydedilen haberler ve çerez tercihleri sıfırlanacaktır. Devam etmek istiyor musunuz?')) {
+    async function clearAllAppDataAndCache() {
+      if (confirm('İndirilen haberler, takip anahtarları, kaydedilenler ve tercihler temizlenecek. Başvurularınıza başka cihazdan ulaşmak için takip kodlarını önce saklayın. Devam edilsin mi?')) {
         try {
+          if (localStorage.getItem('gokturk_push_opt_in') === 'true') await window.GokturkPush?.disable();
+          localStorage.removeItem('gokturk_user_consent');
+          await window.GokturkAnalytics?.updateConsent();
+          await window.GokturkOffline?.clear();
+          await window.GokturkReminders?.clear();
           localStorage.clear();
           sessionStorage.clear();
           if ('caches' in window) {
@@ -5502,7 +5519,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
               keys.forEach(k => caches.delete(k));
             });
           }
-        } catch (e) {}
+        } catch (e) { showToast('Veriler temizlenemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'); return; }
         showToast('Tüm yerel veriler temizlendi');
         setTimeout(() => {
           window.location.reload();
@@ -6042,6 +6059,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
 
     /* ── NEWS DETAIL READER & HIT TRACKING ── */
     async function openNewsDetail(id) {
+      window.GokturkAnalytics?.article(id);
       const requestVersion = ++detailRequestVersion;
       window.GokturkReader?.begin('news-' + id);
       currentDetailNewsId = id;
@@ -6063,7 +6081,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
         document.getElementById('detail-heading').innerText = post.name || '';
         document.getElementById('detail-author').innerText = (post.author && post.author.name) || 'Göktürk Dergisi Haber Merkezi';
         document.getElementById('detail-time').innerText = formatTimeAgo(post.created_at);
-        document.getElementById('detail-content').innerHTML = post.description || 'Haber yükleniyor...';
+        document.getElementById('detail-content').innerHTML = window.GokturkOffline?.sanitize(post.description) || escHtml(post.description || 'Haber yükleniyor...');
         document.getElementById('detail-img').src = getPostImg(post.image, 'large');
         const sourceLink = document.getElementById('detail-source-link');
         if (sourceLink) sourceLink.href = post.url || post.slug || 'https://www.gokturkdergisi.com';
@@ -6818,6 +6836,8 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
         setTimeout(() => switchNavTab('magazine'), 250);
       } else if (target.actionType === 'news' && target.newsId) {
         setTimeout(() => openNewsDetail(target.newsId), 250);
+      } else if (target.actionType === 'events') {
+        setTimeout(() => {switchNavTab('guide');switchGuideTab('events');}, 250);
       } else if (target.actionType === 'feed') {
         setTimeout(() => switchNavTab('home'), 250);
       } else {
@@ -6997,6 +7017,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     function switchNavTab(tabName) {
       if (currentActiveTab === tabName) return;
       currentActiveTab = tabName;
+      window.GokturkAnalytics?.screen(tabName);
       document.querySelectorAll('.screen-view').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
 
@@ -7054,7 +7075,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       magPostsLoaded = true;
 
       const html = freshPosts.map(p => `
-        <div class="mag-card" onclick="openNewsDetail(${p.id})">
+        <div class="mag-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openMagazineReader(${p.id})" onclick="openMagazineReader(${p.id})">
           <img class="mag-card-cover" src="${escHtml(getPostImg(p.image, 'large'))}" alt="${escHtml(p.name || '')}" loading="lazy" decoding="async" onerror="this.src='${DEFAULT_IMG}'"/>
           <div class="mag-card-body">
             <div>
@@ -7479,5 +7500,12 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
 <script src="assets/audio.js?v=2" defer></script>
 <script src="assets/admin-config.js"></script>
 <script src="assets/admin-bridge.js" defer></script>
+<script src="assets/offline.js" defer></script>
+<script src="assets/pro.js" defer></script>
+<script src="assets/magazine.js" defer></script>
+<script src="assets/community.js" defer></script>
+<script src="assets/discover.js" defer></script>
+<script src="assets/word-game.js" defer></script>
+<script src="assets/mobile-polish.js" defer></script>
 </body>
 </html>

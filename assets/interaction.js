@@ -50,6 +50,16 @@
   }
   const dialogObserver = new MutationObserver(updateDialogs);
   sheets.forEach(sheet => dialogObserver.observe(sheet, { attributes: true, attributeFilter: ['class'] }));
+  const addedDialogs = new MutationObserver(records => {
+    if (!records.some(record => record.addedNodes.length)) return;
+    for (const sheet of document.querySelectorAll('.sheet-backdrop')) {
+      if (sheets.includes(sheet)) continue;
+      sheets.push(sheet);
+      dialogObserver.observe(sheet, { attributes: true, attributeFilter: ['class'] });
+    }
+    updateDialogs();
+  });
+  addedDialogs.observe(document.body, {childList:true,subtree:true});
   updateDialogs();
   document.addEventListener('keydown', event => {
     if (event.target.matches('[role="button"]') && (event.key === 'Enter' || event.key === ' ')) {

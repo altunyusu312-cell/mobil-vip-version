@@ -1,136 +1,87 @@
-# GÖKTÜRK DERGİSİ — GOOGLE PLAY CONSOLE MAĞAZA GİRİŞİ & BEYAN PAKETİ
+# Google Play yayın paketi — 29 Ekim 2026
 
-Bu dosya, uygulamanızı Google Play Console'a yüklerken ihtiyaç duyacağınız tüm resmi metinleri, görselleri ve anket cevaplarını içerir. Kopyala-yapıştır yaparak doğrudan kullanabilirsiniz.
+## Uygulama
+- Paket: com.gokturkdergisi.app
+- Android sürümü: 1.5.0 / versionCode 13
+- Hedef Android: API 36 (Android 16)
+- Kategori: Haberler ve Dergiler
+- Yayıncı: Ümit Öner Medya Grubu. Play Console'daki doğrulanmış tüzel kişi unvanıyla eşleşme kuruluş tarafından teyit edilmelidir.
+- AAB: gokturk-1.5.0.aab
+- APK (cihaz denemesi): gokturk-1.5.0.apk
 
----
+## Mağaza metinleri
+Ad: Göktürk Dergisi & Gazetesi
 
-## 1. TEMEL MAĞAZA LİSTELEME BİLGİLERİ (Store Listing)
+Kısa açıklama:
+Göktürk ve Kemerburgaz'dan haberler, e-dergi ve yerel yaşam rehberi.
 
-### Uygulama Adı (App Title - Maks. 30 Karakter)
-```text
-Göktürk Dergisi & Gazetesi
-```
+Tam açıklama:
+Göktürk Dergisi ve Gazetesi ile Göktürk, Kemerburgaz ve Eyüpsultan'dan haberleri takip edin. E-dergi içeriklerini keşfedin, yerel mekân ve hizmet rehberini inceleyin.
 
-### Kısa Açıklama (Short Description - Maks. 80 Karakter)
-```text
-Göktürk ve Kemerburgaz'ın bağımsız haber, e-dergi ve yerel yaşam rehberi.
-```
+• Bölgeden güncel haberler ve yayın duyuruları
+• E-dergi sayıları ve okuma bağlantıları
+• Mekân, etkinlik ve yerel hizmet rehberi
+• Haberleri daha sonra okumak için kaydetme
+• Destekleyen cihazlarda sesli haber okuma
+• Fotoğraf ve isteğe bağlı konum eklenebilen ihbar formu
+• Yayın ekibine özel öneri ve şikâyet başvurusu
+• Aydınlık/koyu görünüm ve gizlilik tercihleri
+• Günlük Türkçe kelime oyunu, alıştırma, zor mod ve cihazda saklanan oyun istatistikleri
 
-### Tam Açıklama (Full Description - Maks. 4000 Karakter)
-```text
-Göktürk Dergisi ve Gazetesi Resmi Mobil Uygulaması
+Uygulama hesap açmadan kullanılabilir. Güncel içerik, haberlerin tam metni, görseller ve harici dergi bağlantıları için internet gerekebilir. Harici hizmetler ve cihazın konuşma motoru kendi koşullarına tabidir. Eczane ve rehber bilgileri değişebilir; gitmeden ilgili işletmeyle doğrulayın.
 
-Ümit Öner Medya Grubu bünyesinde 20 yılı aşkın süredir yayın hayatını sürdüren Göktürk Dergisi ve Gazetesi, bağımsız ve ilkeli yerel gazetecilik anlayışını en ileri mobil teknolojiyle cebinize taşıyor.
+Yayıncı: Ümit Öner Medya Grubu
+Destek: info@gokturkdergisi.com
 
-Göktürk, Kemerburgaz ve Eyüpsultan bölgesinin nabzını tutan uygulamamız; son dakika gelişmelerinden özel röportajlara, e-dergi sayılarından nöbetçi eczanelere kadar bölge sakinlerinin ihtiyaç duyduğu her şeyi tek bir ekranda sunar.
+## Herkese açık politika / destek adresleri
+Gizlilik: https://gokturk-mobil-api.blithemole256.chatgpt.site/privacy.html
+Yayıncı, iletişim ve veri silme başvurusu: https://gokturk-mobil-api.blithemole256.chatgpt.site/contact.html
 
-ÖNE ÇIKAN ÖZELLİKLER:
+Bu adresler yayın tamamlanıp anonim erişimle doğrulandıktan sonra Console'a girilmelidir.
 
-• SON DAKİKA & GÜNCEL HABERLER:
-Bölgesel ve ulusal gündemi, özel araştırma dosyalarını ve flaş haberleri anlık olarak takip edin.
+## Veri Güvenliği taslağı
+Son beyan şirketin gerçek süreçleri ve hizmet sağlayıcı sözleşmeleriyle kontrol edilmelidir; otomatik cevap anahtarı değildir.
 
-• E-DERGİ & DİJİTAL ARŞİV:
-Göktürk Dergisi'nin basılı sayılarının yüksek çözünürlüklü dijital versiyonlarını içeriklerini ve okuma bağlantılarını keşfedin.
+| Veri | Ne zaman / amaç |
+| --- | --- |
+| Uygulama etkileşimleri | Analitik izniyle bölüm kullanımı, haber numarası, oturum/etkileşim ölçümleri; analiz amacıyla |
+| Cihaz veya diğer kimlikler | İzinli Analytics uygulama örneği kimliği; isteğe bağlı telefon bildirimi için Firebase belirteci |
+| Yaklaşık konum | Google Analytics bağlantı/IP bilgileriyle yaklaşık bölge türetebilir; analitik iznine bağlı |
+| Hassas/yaklaşık GPS konumu | Kullanıcı ihbara konum eklemeyi seçerse, başvuru işlevselliği amacıyla |
+| Fotoğraflar | Kullanıcı ihbar için dosya seçip gönderirse, başvuru işlevselliği amacıyla |
+| Diğer kullanıcı içerikleri | İhbar ve öneri/şikâyet konu/mesajları, isteğe bağlı başvuru işlevselliği amacıyla |
+| Teknik kullanım/ağ bilgileri | SDK, içerik ve barındırma sağlayıcılarının gerçek işleyişiyle birlikte değerlendirin |
 
-• NÖBETÇİ ECZANELER & CANLI BİLGİLER:
-Göktürk ve Kemerburgaz bölgesindeki güncel nöbetçi eczanelere, tek tıkla telefonla arama ve haritada yol tarifi alma imkanıyla anında ulaşın. Güncel hava durumu bilgilerini takip edin.
+- Veri toplama: Evet. Toplama uygulamanın tüm kullanıcıları için zorunlu değildir; isteğe bağlı özelliklere bağlı verileri ayrı işaretleyin.
+- Aktarım: Uygulamanın API istekleri HTTPS kullanır; harici bağlantıların davranışını ayrıca değerlendirin.
+- Paylaşma: Google/Cloudflare gibi hizmet sağlayıcılarını dikkate alın. Play'in hizmet sağlayıcı istisnası ancak gerçek sözleşme ve işleme amacı koşulları karşılanıyorsa geçerlidir; doğrudan her kalemde “Hayır” seçmeyin.
+- Reklam kimliği: Uygulama GAID/AD_ID erişimini kapatır; nihai birleştirilmiş manifest ayrıca kontrol edilir.
+- Hesap oluşturma: Hayır. Hesap silme akışı bulunmaz.
+- Veri silme: Yerel veriler Profil'den temizlenebilir. Sunucu başvuruları başvuru numarasıyla info@gokturkdergisi.com üzerinden talep edilir. Analytics'i kapatma geçmiş sunucu verilerinin anında silinmesi değildir.
+- Analitik: Varsayılan kapalı. Eski izin yeni Google Analytics ölçümünü açmaz. Yeni 3.0 seçiminden sonra açılır, geri alındığında durur.
+- Arama metinleri, mesajlar, fotoğraflar ve hassas GPS konumu Analytics olaylarına eklenmez. Google'ın otomatik teknik verilerini “tamamen anonim/veri toplanmaz” şeklinde tanımlamayın.
 
-• BİZE BİLDİR (İHBAR MASASI):
-Bölgenizde şahit olduğunuz yol, altyapı, çevre sorunlarını veya ilginç gelişmeleri fotoğraf ve konum ekleyerek doğrudan editör masamıza iletin.
+## Console'da tamamlanacak beyanlar
+- Kuruluş hesabı kimlik/iletişim ve gerekli kuruluş doğrulamaları.
+- Haber ve dergi beyanı: yayıncı/ana kuruluş, gerçek tüzel kişi, iletişim URL'si ve gerçek yayın türü. Ödül, üyelik veya gazetecilik standardı benimsenmemişse varmış gibi seçmeyin.
+- App Access: Uygulama giriş istemez; varsa harici ücretli/erişimi kısıtlı içerikleri ayrıca açıklayın.
+- Reklamlar: Reklam SDK'sı yoktur. Sponsorlu/ücretli tanıtım niteliğinde içerik varsa gerçek içerik akışına göre reklam beyanı yapın.
+- IARC yaş derecelendirmesi: Gerçek haber içeriğine göre doldurun. Belirli bir PEGI/Everyone derecesi garanti edilmez.
+- Hedef kitle: Uygulamayı özellikle çocuklara yönelik olarak işaretlemeyin; şirketin gerçek yayın hedefini beyan edin.
+- Sağlık uygulamaları beyanı: Console sorularını gerçek kapsama göre tamamlayın. Eczane rehberi tıbbi teşhis/tedavi hizmeti olarak tanıtılmaz.
+- Foreground service: FOREGROUND_SERVICE_MEDIA_PLAYBACK için kullanıcı başlattığı haber seslendirmesi, arka planda devam, görünür medya bildirimi ve durdurma düğmesini açıklayın. Gerçek cihazdan bu akışı gösteren video Console için hazırlanmalıdır.
+- Play App Signing: İlk yükleme/güncelleme durumuna uygun anahtar seçimi. İmzalama parolaları mağaza metninde veya Git'te tutulmaz.
+- Ekran görüntüleri: Güncel Android sürümünden gerçek, okunaklı görüntüler yükleyin; uygulamada bulunmayan özellik göstermeyin.
+- Gerçek cihaz ve Play ön lansman raporunda açılış, ağ kesintisi, izin reddi, fotoğraf seçimi, büyük yazı, sesli okuma ve sistem çubukları kontrolü.
 
-• GÖKTÜRK MEKAN & YAŞAM REHBERİ:
-Bölgenin seçkin restoranları, kafeleri, veterinerleri, sağlık merkezleri ve hizmet noktalarına kolayca erişin.
+## Yayın durumu
+Kod ve AAB hazırlanması mağaza onayı değildir. Play Console hesabı/beyanları, gerçek cihaz sonuçları ve Google incelemesi tamamlanmadan “kesin yayına uygun/onaylandı” denemez. Redmi 12'de Firebase SERVICE_NOT_AVAILABLE hatası daha önce görülmüştür; o cihazda gerçek telefon bildirimi teslimatı henüz doğrulanmamıştır. Mağaza açıklamasında bu doğrulanmamış özellik için garanti verilmez.
 
-• GÖZ YORMAYAN TİTANYUM KOYU MOD:
-Gece okumaları için özel olarak geliştirilmiş koyu antrasit tema ile konforlu bir okuma deneyimi yaşayın.
+## 1.3.0 ekleri
+Bölge, yazı büyüklüğü, kontrast ve okuma konumu cihazda saklanır. Çevrimdışı indirilen haber metni/görselleri özel depolamadadır. Etkinlik takvime eklenirken sistem arayüzünü kullanıcı tamamlar; READ/WRITE_CALENDAR izinleri istenmez. Başvurular ayrı takip anahtarıyla özel olarak sorgulanır. Bildirim tercihlerinde seçilen konu abonelikleri Firebase tarafından işlenir. Dergi PDF dosyaları ve sayfa görselleri yalnızca yayınlanan kayıtlarda okuyucuya sunulur.
 
-• ÇEVRİMDIŞI OKUMA & KAYDEDİLENLER:
-Daha sonra okumak istediğiniz haberleri kaydedin. Haberlerin tam metni ve görselleri için internet bağlantısı gerekebilir.
+## 1.4.0 ekleri
+Günlük editör özeti, cihazda yazar/konu takibi, sayfalı filtreli arama, kaynaklı süreli duyurular, isteğe bağlı anket oyu, yerel etkinlik hatırlatması ve özel haber düzeltme bildirimi eklendi. Yeni 3.0 analitik izniyle yayıncı paneline günlük toplu haber açılışı/kaydetme/paylaş düğmesi ölçümü gönderilir. Anket cevapları sunucuda saklanan isteğe bağlı kullanıcı girdisidir. Tamamlanmış paylaşım veya tam okuma ölçüldüğü iddia edilmez. Kesin alarm izni istenmez. Detaylar YENI-OZELLIKLER-1.4.0.md içindedir.
 
-• HESAPSIZ & ÖZGÜR KULLANIM:
-Uygulamayı kullanmak için üye olmanız gerekmez. Kaydetme ve görünüm tercihleri cihazınızda tutulur. Gönderdiğiniz başvurular yayın ekibine iletilir. Üçüncü taraf reklam takip SDK’sı kullanılmaz.
-
-Yayın Sahibi: Ümit Öner Medya Grubu
-Web Sitemiz: https://www.gokturkdergisi.com
-İletişim: info@gokturkdergisi.com
-```
-
----
-
-## 2. GRAFİK VE GÖRSEL VARLIKLAR (Graphics Checklist)
-
-| Varlık Türü | Boyut / Özellik | Projedeki Konumu | Durum |
-| :--- | :--- | :--- | :---: |
-| **Uygulama Simgesi** | 512 x 512 px, 32-bit PNG | `assets/icon-512.png` | ✅ **Hazır** |
-| **Özellik Grafiği (Banner)** | 1024 x 500 px, JPG/PNG | `assets/feature-graphic.jpg` | ✅ **Hazır** |
-| **Ekran Görüntüleri** | 1080 x 1920 px (Min 4 Adet) | Telefon üzerinden veya emülatörden alınabilir | 📱 Hazırlanacak |
-
----
-
-## 3. GOOGLE PLAY CONSOLE "VERİ GÜVENLİĞİ" (DATA SAFETY) ANKETİ CEVAPLARI
-
-Console'da **"Uygulama İçeriği > Veri Güvenliği"** adımlarını doldururken bu cevapları seçiniz:
-
-1. **Veri Toplama ve Paylaşma:**
-   - *Uygulamanız kullanıcı verilerini topluyor veya paylaşıyor mu?*
-   - **Cevap:** **EVET** (İsteğe bağlı ihbar, öneri/şikâyet mesajları, fotoğraf, konum ve izinli analitik dikkate alınmalıdır).
-
-2. **Toplanan Veri Türleri:**
-   - **Kullanıcı mesajları / diğer kullanıcı içerikleri:** İhbar açıklamaları ile öneri, şikâyet ve hata bildirimlerinin konu ve metni sunucuya gönderilir; isteğe bağlı uygulama işlevselliği amacıyla işlenir.
-   - **Uygulama etkileşimleri:** Analitik izni verilirse okunan haberin numarası sayaç servisine gönderilir. Hizmet sağlayıcının gerçek işleyişiyle birlikte beyan edilmelidir.
-   - **Konum (Location) -> Yaklaşık Konum & Hassas Konum:**
-     - *Toplanıyor mu?* -> **EVET**
-     - *Paylaşılıyor mu?* -> **HAYIR**
-     - *İşlenme amacı:* **Uygulama İşlevselliği (App Functionality)** (Kullanıcı "Bize Bildir" formunda konum eklemek istediğinde anlık olarak alınır).
-     - *Kullanıcı bu verinin toplanmasını isteğe bağlı olarak mı seçer?* -> **EVET** (Kullanıcı izin vermezse hazır ilçe merkezi kullanılır).
-   - **Fotoğraflar ve Videolar:**
-     - *Toplanıyor mu?* -> **EVET** (Yalnızca kullanıcının ihbar için seçtiği 1-3 adet fotoğraf).
-     - *Paylaşılıyor mu?* -> **HAYIR**
-     - *İşlenme amacı:* **Uygulama İşlevselliği** (Haber ihbarı için kullanıcı tarafından yüklenir).
-   - **Kişisel Bilgiler (Ad, Telefon, E-posta):**
-     - *Toplanıyor mu?* -> Formlarda ad, telefon ve e-posta alanı yoktur. Serbest metne kullanıcı bu bilgileri yazabilir; son beyan serbest metin ve sunucu uygulamaları dikkate alınarak yapılmalıdır.
-     - *Paylaşılıyor mu?* -> **HAYIR**
-
-3. **Güvenlik Uygulamaları:**
-   - *Veriler aktarılırken şifreleniyor mu (HTTPS)?* -> **EVET**
-   - *Kullanıcılar verilerinin silinmesini talep edebilir mi?* -> **EVET** (Yerel veri için "Önbelleği ve Geçmişi Sıfırla"; sunucu başvuruları için başvuru numarasıyla info@gokturkdergisi.com üzerinden).
-   - *Uygulamanızda kullanıcı hesabı oluşturma var mı?* -> **HAYIR** (Zorunlu hesap silme web linki gereksiniminden muaftır).
-
----
-
-## 4. DİĞER GOOGLE PLAY POLİTİKA BEYANLARI
-
-* **Gizlilik Politikası Bağlantısı:**
-  - `https://www.gokturkdergisi.com/gizlilik-politikasi` (Veya projedeki `privacy.html` dosyasının sunucunuzdaki canlı linki).
-* **Haber Uygulamaları (News Apps):**
-  - *Uygulamanız bir haber uygulaması mı?* -> **EVET**
-  - *Yayıncı Doğrulaması:* Ümit Öner Medya Grubu, Web: https://www.gokturkdergisi.com, Künye Linki: https://www.gokturkdergisi.com/kunye.html
-* **Reklamlar:**
-  - *Uygulamanız reklam içeriyor mu?* -> Harici reklam SDK’sı olmaması tek başına yeterli değildir. Sponsorlu/ücretli tanıtım veya reklam niteliğinde içerik varsa reklam beyanını buna göre yapın.
-* **Uygulama Erişimi (App Access):**
-  - *Tüm işlevler kısıtlama olmadan kullanılabilir mi?* -> **Tüm işlevler özel erişim gerektirmeden kullanılabilir** (Şifre/Giriş gerekmez).
-* **İçerik Derecelendirmesi (IARC):**
-  - *Kategori:* **Haberler ve Dergiler (News & Magazines)**
-  - *Şiddet/Cinsellik:* Haber akışında suç, kaza veya şiddet içeriği bulunabilir. Anketi gerçek metin ve görsellere göre doldurun; otomatik olarak “Hayır” seçmeyin.
-  - *Derece:* **PEGI 3 / Genel / Everyone (12+)** onaylanacaktır.
-
----
-
-## 5. DERLENEN BUNDLE DOSYASI (AAB) & İMZALAMA BİLGİLERİ
-
-Mağazaya yüklenecek imzalı dosyanız:
-```text
-android/app/build/outputs/bundle/release/app-release.aab
-```
-*Bu dosya Android 15 (API 35) hedefli, 64-bit optimize edilmiş ve Google Play App Signing uyumlu olarak imzalanmıştır.*
-
-### İmza (Keystore) Bilgileri:
-* **Dosya:** `android/app/gokturk-release-key.jks`
-* **Alias:** `gokturkkey`
-* **Şifre:** `GokturkMedia2026!`
-* **Yapılandırma:** `android/keystore.properties` üzerinden otomatik okunur.
-*(Bu keystore dosyasını ve şifresini güvenli bir yerde saklayınız; gelecekteki tüm uygulama güncellemelerinde aynı anahtar kullanılacaktır).*
-
-
-## Kurumsal hesapla son kontrol
-Yayın hesabı kuruluş olarak doğrulanmalıdır. Haber/dergi beyanı, yayıncı tüzel kişi ve iletişim URL’si gerçek kuruluş bilgileriyle doldurulmalıdır. Yeni kişisel hesaplara özgü 12 kişi/14 gün koşulu kurumsal hesap için uygulanmaz; cihaz testleri yine yapılmalıdır. Veri Güvenliği ve App Privacy beyanları kesin cevap anahtarı değildir: konum, fotoğraf, kullanıcı mesajları, isteğe bağlı analitik ve hizmet sağlayıcıları birlikte değerlendirilmelidir. Üretimdeki gizlilik URL’sinin erişilebilirliği doğrulanmalıdır.
+## 1.4.1 mobil görünüm
+Kompakt ana sayfa, ortak sol geri düğmesi, güvenli sistem çubuğu boşlukları, tek gövdede kayan arama ve küçük ekran profil düzeni. Yeni veri veya izin eklenmedi. MOBIL-DUZEN-1.4.1.md kontrol notlarını içerir.

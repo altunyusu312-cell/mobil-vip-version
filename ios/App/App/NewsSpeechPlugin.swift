@@ -1,13 +1,17 @@
 import Foundation
+import UIKit
 import Capacitor
 import AVFoundation
 import MediaPlayer
+import EventKit
+import EventKitUI
 
 @objc(NewsSpeechPlugin)
-public class NewsSpeechPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDelegate {
+public class NewsSpeechPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerDelegate, EKEventEditViewDelegate {
     public let identifier = "NewsSpeechPlugin"
     public let jsName = "NewsSpeech"
     public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "addEvent", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pause", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "resume", returnType: CAPPluginReturnPromise),
@@ -16,6 +20,57 @@ public class NewsSpeechPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynthesizerD
         CAPPluginMethod(name: "setRate", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise)
     ]
+
+    @objc public func addEvent(_ call: CAPPluginCall) {
+        guard let rawStart = call.getString("start"), let start = Double(rawStart),
+              let rawEnd = call.getString("end"), let end = Double(rawEnd),
+              start.isFinite, end.isFinite, start > 0, end > start else {
+            call.reject("Etkinlik tarihi geçersiz."); return
+        }
+        DispatchQueue.main.async {
+            guard let presenter = self.bridge?.viewController else { call.reject("Takvim açılamadı."); return }
+            let title = call.getString("title") ?? "Göktürk Etkinliği"
+            let address = call.getString("location") ?? ""
+            let description = call.getString("description") ?? ""
+            if #available(iOS 17.0, *) {
+                let store = EKEventStore()
+                let event = EKEvent(eventStore: store)
+                event.title = title; event.location = address; event.notes = description
+                event.startDate = Date(timeIntervalSince1970: start / 1000)
+                event.endDate = Date(timeIntervalSince1970: end / 1000)
+                let editor = EKEventEditViewController()
+                editor.eventStore = store; editor.event = event; editor.editViewDelegate = self
+                presenter.present(editor, animated: true) { call.resolve() }
+            } else {
+                // Export an ICS through the system sheet without reading calendars.
+                func escaped(_ value: String) -> String {
+                    value.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\r", with: "").replacingOccurrences(of: "\n", with: "\\n").replacingOccurrences(of: ",", with: "\\,").replacingOccurrences(of: ";", with: "\\;")
+                }
+                let format = DateFormatter()
+                format.locale = Locale(identifier: "en_US_POSIX"); format.timeZone = TimeZone(secondsFromGMT: 0)
+                format.dateFormat = "yyyyMMdd'T'HHmmss'Z'"
+                let lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gokturk//Etkinlikler//TR", "BEGIN:VEVENT",
+                    "UID:\(UUID().uuidString)@gokturkdergisi.com", "DTSTAMP:\(format.string(from: Date()))",
+                    "DTSTART:\(format.string(from: Date(timeIntervalSince1970: start / 1000)))",
+                    "DTEND:\(format.string(from: Date(timeIntervalSince1970: end / 1000)))",
+                    "SUMMARY:\(escaped(title))", "LOCATION:\(escaped(address))", "DESCRIPTION:\(escaped(description))",
+                    "END:VEVENT", "END:VCALENDAR", ""]
+                do {
+                    let url = FileManager.default.temporaryDirectory.appendingPathComponent("gokturk-\(UUID().uuidString).ics")
+                    try lines.joined(separator: "\r\n").write(to: url, atomically: true, encoding: .utf8)
+                    let share = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                    share.popoverPresentationController?.sourceView = presenter.view
+                    share.popoverPresentationController?.sourceRect = CGRect(x: presenter.view.bounds.midX, y: presenter.view.bounds.midY, width: 1, height: 1)
+                    share.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: url) }
+                    presenter.present(share, animated: true) { call.resolve() }
+                } catch { call.reject("Takvim dosyası hazırlanamadı.") }
+            }
+        }
+    }
+    public func eventEditViewController(_ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction) {
+        controller.dismiss(animated: true)
+    }
+
     private let synthesizer = AVSpeechSynthesizer()
     private var chunks: [String] = []
     private var index = 0

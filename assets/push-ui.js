@@ -20,7 +20,7 @@ async function toggleAppPush(){
     if(state.active)await window.GokturkPush.disable();
     else await window.GokturkPush.enable();
     pushUiBusy=false;await refreshAppPush();
-  }catch(error){label.textContent=error.message||'Bildirim ayarı değiştirilemedi. Lütfen yeniden deneyin.';}
+  }catch(error){label.textContent=/SERVICE_NOT_AVAILABLE|NETWORK|network|offline/i.test(error.message||'')?'Telefonun Google bildirim servisine bağlanılamadı. İzin açık olsa da abonelik henüz tamamlanmadı. İnternet bağlantısını ve Google Play Hizmetlerini kontrol edip yeniden deneyin.':error.message||'Bildirim ayarı değiştirilemedi. Lütfen yeniden deneyin.';}
   finally{pushUiBusy=false;button.disabled=false;}
 }
 document.addEventListener('DOMContentLoaded',()=>{

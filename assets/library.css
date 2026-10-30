@@ -1,6 +1,6 @@
 /* Quiet full-page destinations; retain the shared history and focus handling. */
 .library-page.sheet-backdrop { background: var(--bg); transition: opacity .18s ease, visibility .18s; }
-.library-page .bottom-sheet { position:absolute; inset:0; width:100%; height:100%; max-height:100% !important; border-radius:0; background:var(--bg); box-shadow:none; padding:calc(env(safe-area-inset-top, 0px) + 16px) 20px calc(env(safe-area-inset-bottom, 0px) + 16px); transform:translateX(12px); transition:transform .2s ease; }
+.library-page .bottom-sheet { position:absolute; inset:0; width:100%; height:100%; max-height:100% !important; border-radius:0; background:var(--bg); box-shadow:none; padding:calc(var(--safe-top) + 16px) calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 16px) calc(var(--safe-left) + 20px); transform:translateX(12px); transition:transform .2s ease; }
 .library-page.active .bottom-sheet { transform:translateX(0); }
 .library-page .sheet-drag-handle { display:none; }
 .library-page .sheet-header { flex-direction:row-reverse; justify-content:flex-end; gap:14px; border:0; padding:0 0 12px; margin:0; }

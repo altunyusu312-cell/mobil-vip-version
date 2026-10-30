@@ -1,6 +1,8 @@
 # Göktürk Dergisi — tüm proje
 
-Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel mobil sürüm 1.2.0 (5).
+Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel mobil sürüm 1.5.0 (13).
+
+Mobil uygulamadaki Göktürk Kelime; günlük Türkçe kelime oyunu, sınırsız alıştırma, zor mod, ipuçları ve cihazda saklanan istatistikler sunar. Kullanım ve doğrulama bilgileri [kelime oyunu rehberinde](WORDLE-KULLANIM.md) bulunur.
 
 ## Klasörler
 
