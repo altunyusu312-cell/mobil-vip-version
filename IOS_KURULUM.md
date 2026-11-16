@@ -4,15 +4,28 @@ iOS 15 ve üstünü hedefleyen gerçek Capacitor/Xcode projesi `ios/App/App.xcod
 
 ## Mac üzerinde çalıştırma
 
-Node.js 22 veya üstü ve Capacitor 8'in desteklediği Xcode sürümü gerekir. Bağımlılıklar Swift Package Manager ile çözülür; CocoaPods kurulumu gerekmez.
+Node.js 22 veya üstü ve Xcode 26 veya üstü gerekir. Bağımlılıklar Swift Package Manager ile çözülür; CocoaPods kurulumu gerekmez. Mac'e Windows'taki `node_modules` klasörünü taşımayın; `npm ci` o makineye uygun bağımlılıkları kurar.
 
 ```sh
 npm ci
 npm run sync:ios
+npm run check:ios
 npm run open:ios
 ```
 
 Xcode'da **App** şemasını ve bir iPhone simülatörünü seçip Run'a basın. Gerçek iPhone için **Signing & Capabilities → Team** alanında kendi Apple geliştirici takımınızı seçin. İmza veya takım bilgisi kaynak koduna eklenmemiştir.
+
+`npm run sync:ios` her web değişikliğinden sonra yeniden çalıştırılmalıdır. Güncel iOS sürüm bilgileri Android ile aynı: **1.5.2 (17)**. Uygulama API adresi `https://gokturk-app.vercel.app/api/mobile` olarak hazırlanır.
+
+### Firebase ve telefon bildirimleri
+
+`GoogleService-Info.plist` Git'e gönderilmez. Firebase konsolundaki **com.gokturkdergisi.app** iOS uygulamasına ait gerçek dosyayı Mac'te `ios/App/App/GoogleService-Info.plist` konumuna yerleştirin, ardından tekrar `npm run sync:ios` çalıştırın. Android bildirimlerini de derlemek için Android'e ait `google-services.json`, `android/app/google-services.json` konumuna ayrıca konmalıdır.
+
+iOS Firebase dosyası olmadan proje arayüz ve simülatör testi için derlenebilir; uzaktan bildirimler yapılandırılmış sayılmaz. Dosya varsa Xcode derleme aşaması onu uygulama paketine kopyalar. Dosya sonradan kaldırılırsa önceki derlemeden kalmış kopyayı temizler; sahte Firebase yapılandırması üretilmez.
+
+Gerçek iPhone push testi için dosyanın yanında Apple Developer takımında Push Notifications yetkisi, doğru provisioning profile ve Firebase Cloud Messaging ayarlarında APNs anahtarı gerekir. Android'de çalışan bildirimler iPhone'da APNs bağlantısının hazır olduğunu göstermez. Firebase hizmet hesabı anahtarını veya APNs özel anahtarını kaynak koduna eklemeyin.
+
+Ücretsiz Apple kişisel takımı Push Notifications yetkisini desteklemiyorsa, yalnızca arayüzü fiziksel telefonda denemek için yerel Xcode projesindeki Push Notifications capability'sini kaldırabilirsiniz. Bu, bildirim testi değildir; ücretli takımda gerçek push testi yapılırken capability geri eklenmelidir. Simülatörün imzasız bulut derlemesi için takım seçilmez.
 
 ## Windows üzerinden bulut derlemesi
 
@@ -58,7 +71,7 @@ TestFlight/App Store dağıtımı için Apple Developer hesabı, uygulama kaydı
 
 22 Ekim 2026 tarihinde 1.2.0 (5) sürümünün gerçek Xcode bulut derlemesi tamamlandı: [başarılı GitHub Actions çalışması](https://github.com/altunyusu312-cell/mobil-vip-version/actions/runs/39749767578). Simülatör derlemesi, fiziksel cihaz için imzasız arşiv, IPA paketlemesi ve 10 ses/açılış testi başarılı. Kaynak commit: `0d24ac6c36103c35be5eada854df65b464ab981f`. Bu sonuç cihazda kurulum veya kullanım testinin tamamlandığı anlamına gelmez.
 
-Windows'ta proje oluşturma, iOS eşitlemesi, JavaScript paketleme ve XML/asset bütünlüğü kontrol edilebilir. Xcode derlemesi ve iPhone testleri Mac gerektirir; bu adımların başarısı yerel eşitleme sonucundan çıkarılamaz. Bildirim tercihleri mevcut arayüzdedir; APNs üzerinden gerçek push bildirim servisi bu çalışmanın parçası değildir.
+Windows'ta proje oluşturma, iOS eşitlemesi, JavaScript paketleme ve XML/asset bütünlüğü kontrol edilebilir. Xcode derlemesi ve iPhone testleri Mac gerektirir; bu adımların başarısı yerel eşitleme sonucundan çıkarılamaz. Güncel bildirim entegrasyonunun iPhone üzerinde doğrulanması yukarıdaki Firebase/APNs adımlarına bağlıdır.
 
 Mac'te açılışı, açık/koyu temayı, arama ve haber kaydetmeyi, iPhone/iPad döndürmeyi, klavyeyle aramayı, izin verilen/reddedilen konumu ve paylaşımı kontrol edin. Mağaza gönderiminde gizlilik beyanlarını kullandığınız gerçek servislerle eşleştirin.
 

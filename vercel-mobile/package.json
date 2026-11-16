@@ -1,0 +1,1 @@
+{"name":"gokturk-mobile-service","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"@libsql/client":"0.17.0","@vercel/blob":"2.8.2"}}

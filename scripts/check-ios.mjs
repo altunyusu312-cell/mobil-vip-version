@@ -7,6 +7,7 @@ import path from 'node:path';
 const require = createRequire(import.meta.url);
 const plist = require('plist');
 const { parseStringPromise } = require('xml2js');
+const xcode = require('xcode');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFile(path.join(root, file), 'utf8');
 const config = JSON.parse(await read('capacitor.config.json'));
@@ -36,6 +37,20 @@ assert.equal(icon[25], 2, 'App icon must be RGB without alpha');
 const spm = await read('ios/App/CapApp-SPM/Package.swift');
 assert.ok(spm.includes('exact: "8.5.2"'));
 for (const name of ['CapacitorGeolocation', 'CapacitorShare', 'CapacitorStatusBar']) assert.ok(spm.includes(name), `${name} is not linked`);
+const project = await read('ios/App/App.xcodeproj/project.pbxproj');
+// Parse the actual Xcode project, not only its XML/asset references.
+const parsedProject = xcode.project(path.join(root, 'ios/App/App.xcodeproj/project.pbxproj'));
+parsedProject.parseSync();
+assert.ok(parsedProject.getFirstTarget().uuid);
+const android = await read('android/app/build.gradle');
+const version = android.match(/versionName\s+"([^"]+)"/)[1];
+const buildNumber = android.match(/versionCode\s+(\d+)/)[1];
+assert.equal((project.match(new RegExp(`MARKETING_VERSION = ${version.replaceAll('.', '\\.')};`, 'g')) || []).length, 2, 'iOS marketing version differs from Android');
+assert.equal((project.match(new RegExp(`CURRENT_PROJECT_VERSION = ${buildNumber};`, 'g')) || []).length, 2, 'iOS build number differs from Android');
+assert.ok(!project.includes('GoogleService-Info.plist in Resources'), 'Firebase configuration must remain optional for a fresh clone');
+assert.ok(project.includes('Optional Firebase configuration'));
+assert.ok(!(await read('android/gradle.properties')).includes('C:'), 'Shared Gradle settings contain a Windows machine path');
+assert.ok(!/path:\s*"[A-Za-z]:|path:\s*"\/Users\//.test(spm), 'SPM contains an absolute workstation path');
 for (const file of ['index.html', 'assets/editorial.css', 'assets/reading.css', 'assets/reader.js', 'assets/audio.css', 'assets/audio.js', 'assets/interaction.js', 'assets/native.js', 'assets/admin-config.js', 'assets/admin-bridge.js', 'assets/splash.css', 'assets/brand-mark.svg', 'assets/brand-mark-dark.svg']) {
   assert.equal(await read(`www/${file}`), await read(`ios/App/App/public/${file}`), `${file} is out of sync`);
 }

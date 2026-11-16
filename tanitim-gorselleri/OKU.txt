@@ -1,0 +1,13 @@
+GEMINI TANITIM VIDEOSU REFERANSLARI
+
+01-app-logo.png: Uygulama ikonu, ana marka referansi.
+02-yayin-logosu.png: Yayin logosu.
+03-ana-sayfa.png: Gercek uygulamanin haber akisi.
+04-e-dergi.png: Gercek e-dergi bolumu.
+05-rehber.png: Gercek mekan rehberi.
+06-kisisel-ayarlar.png: Bolge, yazi boyutu ve bildirim tercihleri.
+
+ZIP dosyasini acip PNG gorsellerini Gemini'ye yukleyin.
+Iki bolumde de ayni logo ve arayuz referanslarini kullanin.
+Ikinci videoya birinci videonun son karesini de ekleyin.
+Bu pakette etkinlik veya kaydedilen haber ekrani yoktur. Video bu ekranlari isterse uygulamadan ayrica alin; arayuz uydurulmasini istemeyin. Alternatif olarak ikinci bolumde rehber ve kisisel ayarlari gosterin.

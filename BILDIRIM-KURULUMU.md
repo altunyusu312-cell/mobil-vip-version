@@ -22,6 +22,6 @@ Admin ve mobil API canlıya alınmıştır. Sunucudan gerçek OAuth ve FCM `vali
 
 ## Cihaz doğrulaması bekliyor
 
-Redmi 12 üzerinde izinler açıkken Firebase kayıt isteği `SERVICE_NOT_AVAILABLE` hatası vermiştir. Bu cihazda bildirim kaydı ve gerçek teslimat henüz doğrulanmamıştır. Mobil internet/Wi-Fi karşılaştırması, VPN/özel DNS ve Google Play Hizmetleri durumu kontrol edilmelidir. Bildirim izninin açık olması tek başına Firebase aboneliğinin tamamlandığını göstermez.
+Önceki Redmi 12 Firebase kayıt/teslimat sorununun çözüldüğünü kullanıcı doğruladı. 1.3.0 sürümünde dört kategori aboneliği eklendi; bu yeni sürümün kategori bazlı gerçek cihaz teslimatı ayrıca kontrol edilmelidir. Bildirim izninin açık olması tek başına Firebase aboneliğinin tamamlandığını göstermez.
 
 FCM için ayrıca mesaj başına gönderim ücreti yoktur; barındırma hizmetinin kotası ayrıdır. Analytics bu entegrasyonda etkinleştirilmez.

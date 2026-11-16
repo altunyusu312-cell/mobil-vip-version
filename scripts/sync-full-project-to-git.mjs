@@ -12,7 +12,8 @@ const ignoredFiles = new Set(['local.properties','keystore.properties','next-env
 const excludedExtensions = /\.(?:apk|aab|ipa|zip|log|tsbuildinfo|jks|keystore|p12|p8|pem|key|mobileprovision)$/i;
 const skippedRelative = new Set(['android/gradle/wrapper/dists','android/app/src/main/assets/public',
   'android/app/src/main/assets/capacitor.config.json','android/app/src/main/assets/capacitor.plugins.json',
-  'android/app/src/main/res/xml/config.xml','ios/App/App/public','ios/App/App/capacitor.config.json','ios/App/App/config.xml']);
+  'android/app/src/main/res/xml/config.xml','ios/App/App/public','ios/App/App/capacitor.config.json','ios/App/App/config.xml',
+  'vercel-mobile/api/migration.mjs', 'vercel-veritabani-hazir.png', 'vercel-veritabani-onay.png']);
 let copied = 0;
 const manifest = [];
 async function copy(source, dest, relative) {
@@ -29,7 +30,13 @@ async function copy(source, dest, relative) {
     manifest.push(relative); copied++;
   }
 }
+// Only the mobile product and its services belong in the mobile repository.
+// Other independent projects can live alongside it in the local workspace.
+const productDirectories = new Set(['.github', 'android', 'ios', 'assets', 'src', 'tests', 'scripts',
+  'admin-site', 'mobile-api-site', 'vercel-admin', 'vercel-mobile', 'legal-site', 'pulse',
+  'playstore-ekran-goruntuleri', 'tanitim-gorselleri']);
 for (const entry of await readdir(root)) {
+  if ((await stat(path.join(root, entry))).isDirectory() && !productDirectories.has(entry)) continue;
   if (entry.toLowerCase() === 'readme.md') {
     await copy(path.join(root,entry),path.join(target,'docs/original-brief.md'),'docs/original-brief.md');
   } else await copy(path.join(root,entry),path.join(target,entry),entry);

@@ -1,6 +1,6 @@
 # Göktürk Dergisi — tüm proje
 
-Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel mobil sürüm 1.5.0 (13).
+Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel Android sürümü 1.5.2 (17), minimum Android 7.0 / API 24, hedef API 36. Mobil servis Vercel'e taşındı; ayrıntılar [VERCEL-TASIMA-1.5.2.md](VERCEL-TASIMA-1.5.2.md) içindedir. Önceki tema ve mağaza incelemesi MOBIL-INCELEME-1.5.1.md içindedir.
 
 Mobil uygulamadaki Göktürk Kelime; günlük Türkçe kelime oyunu, sınırsız alıştırma, zor mod, ipuçları ve cihazda saklanan istatistikler sunar. Kullanım ve doğrulama bilgileri [kelime oyunu rehberinde](WORDLE-KULLANIM.md) bulunur.
 
@@ -11,6 +11,8 @@ Mobil uygulamadaki Göktürk Kelime; günlük Türkçe kelime oyunu, sınırsız
 - `ios/`: Capacitor iOS projesi ve yerel konuşma eklentisi.
 - `admin-site/`: özel erişimli web yönetim paneli, içerik düzenleme, çöp kutusu ve ihbar yönetimi.
 - `mobile-api-site/`: mobil bootstrap, içerik ve ihbar API'si.
+- `vercel-mobile/`: aynı API'nin Vercel Functions, Turso ve özel Blob üzerinde çalışan sürümü.
+- `legal-site/`: bağımsız gizlilik ve iletişim sayfalarının kaynakları.
 - `tests/`, `scripts/`: doğrulamalar, web paketleme ve önizleme araçları.
 - `pulse/`: önceki Expo prototipi; güncel mağaza paketinin kaynağı kökteki Capacitor projesidir.
 
@@ -21,10 +23,13 @@ Node.js 22 veya üzeri ve Xcode 26 veya üzeri gerekir.
 ```sh
 npm ci
 npm run sync:ios
+npm run check:ios
 npm run open:ios
 ```
 
 Xcode'da `App` hedefinin Signing & Capabilities bölümünde kendi Team hesabınızı seçin. İmza ve üyelik koşulları için [iOS kurulum rehberine](IOS_KURULUM.md) bakın.
+
+Git'e eklenmeyen `GoogleService-Info.plist` dosyasını iOS telefon bildirimlerini denemeden önce `ios/App/App/` içine ayrıca koyun ve `npm run sync:ios` komutunu tekrar çalıştırın. Dosya olmadan arayüz/simülatör derlemesi yapılabilir; push testi Firebase/APNs yapılandırması gerektirir. Paylaşılan Gradle ayarlarında Windows'a özel Java veya kullanıcı klasörü yolu bulunmaz.
 
 ## Android
 

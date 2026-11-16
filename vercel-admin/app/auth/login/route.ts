@@ -1,0 +1,7 @@
+import {NextResponse} from 'next/server';
+import {accounts,identity,seal,sessionCookie,cookieOptions,validOrigin,smallJson,loginAllowed} from '../../../lib/session';
+import {normalizeUsername,verifyPassword} from '../../../lib/password';
+export const runtime='nodejs';
+const json=(error:string,status:number)=>Response.json({error},{status,headers:{'Cache-Control':'no-store'}});
+export async function GET(){return NextResponse.redirect(new URL('/',process.env.APP_ORIGIN!),303);}
+export async function POST(request:Request){try{if(!validOrigin(request))return json('İstek kaynağı doğrulanamadı.',403);const input=await smallJson(request);if(typeof input.username!=='string'||typeof input.password!=='string'||input.password.length>256||input.username.length>60)return json('Kullanıcı adı ve şifre girin.',400);const username=normalizeUsername(input.username);if(!await loginAllowed(request,username))return json('Çok fazla deneme yapıldı. 15 dakika sonra yeniden deneyin.',429);const user=(await accounts()).find(u=>u.username===username);const valid=await verifyPassword(input.password,user?.hash||'');if(!user||!valid)return json('Kullanıcı adı veya şifre hatalı.',401);const response=NextResponse.json({next:user.mustChange?'/account/password':'/'},{headers:{'Cache-Control':'no-store'}});response.cookies.set(sessionCookie,seal(identity(user)),{...cookieOptions,maxAge:8*3600});return response;}catch{return json('Giriş tamamlanamadı. Biraz sonra yeniden deneyin.',503);}}

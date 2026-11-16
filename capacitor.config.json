@@ -18,17 +18,6 @@
     "scrollEnabled": false,
     "preferredContentMode": "mobile"
   },
-  "experimental": {
-    "ios": {
-      "spm": {
-        "packageOptions": {
-          "@capacitor-firebase/messaging": {
-            "symlink": true
-          }
-        }
-      }
-    }
-  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "css",

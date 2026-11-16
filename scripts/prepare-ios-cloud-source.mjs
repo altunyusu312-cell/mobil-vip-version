@@ -13,19 +13,24 @@ const entries = [
   'assets', 'src', 'ios', 'tests/audio.test.mjs',
   'scripts/prepare-web.mjs', 'scripts/compose-control-bridge.mjs',
   'scripts/check-ios.mjs', 'scripts/package-ios-ipa.mjs',
+  'android/app/build.gradle', 'android/gradle.properties',
 ];
-const excluded = new Set(['build', 'DerivedData', 'Pods', 'output', 'public',
+const excluded = new Set(['build', 'DerivedData', 'Pods', 'output', 'public', 'symlinks',
+  'GoogleService-Info.plist', 'google-services.json', 'capacitor.config.json', 'config.xml',
   'xcuserdata', 'capacitor-cordova-ios-plugins', '.git', 'node_modules']);
 for (const entry of entries) {
   const dest = path.join(stage, entry);
   await mkdir(path.dirname(dest), { recursive: true });
   await cp(path.join(root, entry), dest, {
     recursive: true,
-    filter: file => !excluded.has(path.basename(file)) && !path.basename(file).startsWith('.env'),
+    filter: file => file === path.join(root, entry) ||
+      (!excluded.has(path.basename(file)) && !path.basename(file).startsWith('.env')),
   });
 }
 const output = path.join(root, 'Gokturk-iOS-Cloud-Source.zip');
-const result = spawnSync('tar', ['-a', '-c', '-f', output, '-C', stage, '.'], { encoding: 'utf8' });
+const result = process.platform === 'darwin'
+  ? spawnSync('/usr/bin/ditto', ['-c', '-k', '--norsrc', stage, output], { encoding: 'utf8' })
+  : spawnSync('tar', ['-a', '-c', '-f', output, '-C', stage, '.'], { encoding: 'utf8' });
 if (result.error) throw result.error;
 if (result.status !== 0) throw new Error(result.stderr);
 // Check the ZIP central directory and verify it is a real archive.

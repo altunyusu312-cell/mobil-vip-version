@@ -1,6 +1,6 @@
 /* Keyboard access and modal focus follow the same flows as touch controls. */
 (() => {
-  const controls = '.story-item, .cat-pill, .news-item-card, .quick-guide-card, .author-card, .mag-card, .brand-logo-wrap, #breaking-ticker-wrap';
+  const controls = '.story-item, .cat-pill, .news-item-card, .quick-guide-card, .author-card, .mag-card, .brand-logo-wrap, #breaking-ticker-wrap, .setting-item[onclick], .pro-entry[onclick], .location-picker-trigger, .photo-upload-box';
   function enhanceControls(root) {
     root.querySelectorAll(controls).forEach(el => {
       if (!el.hasAttribute('onclick') || el.matches('button, a') || el.querySelector('button, a, input')) return;

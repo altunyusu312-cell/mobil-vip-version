@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./theme.css";
 import "./catalog.css";
+import "./newsroom.css";
 
 export const metadata: Metadata = {
   title: "Göktürk Yönetim · Yayın Masası",

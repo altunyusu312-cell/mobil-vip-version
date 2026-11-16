@@ -20,7 +20,7 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         NewsNotificationSettingsPlugin.ensureChannel(this);
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        if (getBridge() != null) getBridge().getWebView().setBackgroundColor(Color.parseColor(dark ? "#141715" : "#F6F5F1"));
+        if (getBridge() != null) getBridge().getWebView().setBackgroundColor(Color.parseColor(dark ? "#141917" : "#F7F7F4"));
         // Wait only for the local page's first load, with a bounded fallback.
         splash.setKeepOnScreenCondition(() -> SystemClock.uptimeMillis() - started < 1500
             && getBridge() != null && getBridge().getWebView().getProgress() < 100);

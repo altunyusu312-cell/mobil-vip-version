@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <meta name="theme-color" content="#f6f5f1" id="meta-theme-color"/>
+  <meta name="theme-color" content="#f7f7f4" id="meta-theme-color"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Göktürk"/>
@@ -69,7 +69,7 @@
       --gold-border: rgba(217, 119, 6, 0.22);
 
       /* Clean Porcelain Light Canvas */
-      --bg: #f6f5f1;
+      --bg: #f7f7f4;
       --bg-ambient: radial-gradient(120% 60% at 50% 0%, rgba(185, 28, 28, 0.035) 0%, transparent 100%);
       --surface: #FFFFFF;
       --surface2: #F1F4F9;
@@ -115,7 +115,7 @@
       --gold-border: rgba(245, 158, 11, 0.25);
 
       /* Deep Obsidian / OLED True Black Palette */
-      --bg: #141715;
+      --bg: #141917;
       --bg-ambient: radial-gradient(120% 60% at 50% 0%, rgba(225, 29, 72, 0.06) 0%, transparent 100%);
       --surface: #12151D;
       --surface2: #191D28;
@@ -3328,6 +3328,7 @@
 <link rel="stylesheet" href="assets/community.css"/>
 <link rel="stylesheet" href="assets/word-game.css"/>
 <link rel="stylesheet" href="assets/mobile-polish.css"/>
+<link rel="stylesheet" href="assets/store-theme.css?v=1.5.1"/>
 </head>
 
 <body>
@@ -3423,10 +3424,10 @@
     <div id="live-context-strip">
       <div class="live-strip-left" id="chip-weather" onclick="showToast('Hava durumu güncellendi')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-        <span id="chip-weather-text">Göktürk 16°C Parçalı Bulutlu</span>
+        <span id="chip-weather-text">Hava durumu yükleniyor</span>
       </div>
       <div class="live-strip-right" id="chip-currency" onclick="showToast('Canlı Piyasa Kurları')">
-        <span class="live-chip-badge" id="chip-currency-text">Dolar 49.20 ₺ • Euro 55.28 ₺</span>
+        <span class="live-chip-badge" id="chip-currency-text">Kurlar yükleniyor</span>
       </div>
     </div>
 
@@ -3437,7 +3438,7 @@
         <span>FLAŞ</span>
       </div>
       <div class="breaking-text" id="breaking-ticker-text">
-        İsviçre Alpleri’nde buzulların yüzde 20’si 5 yılda eridi
+        Gündem yükleniyor
       </div>
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" style="width:13px;height:13px;flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
     </div>
@@ -3600,12 +3601,12 @@
 
           <form class="report-form" onsubmit="handleReportSubmit(event)">
             <div class="form-group">
-              <label class="form-label">Haber / Olay Başlığı *</label>
+              <label class="form-label" for="report-title">Haber / Olay Başlığı *</label>
               <input type="text" id="report-title" class="form-input" placeholder="Örn: Göktürk Merkezde Su Patlağı" required/>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Kategori</label>
+              <label class="form-label" for="report-category">Kategori</label>
               <select id="report-category" class="form-select">
                 <option value="Trafik / Yol">Trafik & Yol Durumu</option>
                 <option value="Belediye / Altyapı">Belediye & Çevre Hizmetleri</option>
@@ -3627,12 +3628,12 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Açıklama & Detaylar *</label>
+              <label class="form-label" for="report-desc">Açıklama & Detaylar *</label>
               <textarea id="report-desc" class="form-textarea" placeholder="Olay nasıl gelişti? Saat kaçta oldu?..." minlength="20" maxlength="10000" required></textarea>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Fotoğraf veya Belge Ekle</label>
+              <label class="form-label" for="report-photo-input">Fotoğraf Ekle</label>
               <input type="file" id="report-photo-input" accept="image/*" multiple style="display:none;" onchange="handlePhotoSelect(event)"/>
               <div class="photo-upload-box" onclick="document.getElementById('report-photo-input').click()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" style="width:24px;height:24px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -3659,7 +3660,7 @@
           <div class="profile-hero-card">
             <div class="profile-hero-top">
               <div class="profile-avatar-wrap">
-                <div class="profile-avatar">G</div>
+                <div class="profile-avatar"><img src="assets/app-icon.png" alt="Göktürk" width="44" height="44"/></div>
                 <div class="profile-verified-badge" hidden title="Doğrulanmış Okur">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
@@ -3715,7 +3716,7 @@
                   </div>
                 </div>
                 <label class="ios-switch" onclick="event.stopPropagation()">
-                  <input type="checkbox" id="theme-switch-input" onchange="toggleTheme()"/>
+                  <input type="checkbox" id="theme-switch-input" aria-label="Koyu görünüm" onchange="toggleTheme()"/>
                   <span class="ios-slider"></span>
                 </label>
               </div>
@@ -3726,12 +3727,12 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                   </div>
                   <div>
-                    <div class="setting-title">Son Dakika Bildirimleri</div>
-                    <div class="setting-subtitle">Flaş haberler ve acil yerel duyurular</div>
+                    <div class="setting-title">Uygulama içi duyurular</div>
+                    <div class="setting-subtitle">Telefon bildirimleri aşağıdan yönetilir</div>
                   </div>
                 </div>
                 <label class="ios-switch">
-                  <input type="checkbox" checked onchange="showToast('Bildirim tercihi güncellendi')"/>
+                  <input type="checkbox" id="profile-notif-switch" aria-label="Uygulama içi duyurular" onchange="setInAppNotificationPreference(this.checked)"/>
                   <span class="ios-slider"></span>
                 </label>
               </div>
@@ -3827,7 +3828,7 @@
                   </div>
                   <div>
                     <div class="setting-title" style="color:var(--brand);">Önbelleği ve Geçmişi Sıfırla</div>
-                    <div class="setting-subtitle">Google Play Veri Silme Standardı</div>
+                    <div class="setting-subtitle">Bu cihazdaki yerel verileri temizle</div>
                   </div>
                 </div>
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" class="chevron-icon"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3902,7 +3903,7 @@
           <div class="profile-brand-footer">
             <img class="profile-brand-mark" src="assets/app-icon.png" alt="Göktürk uygulama logosu" width="48" height="48"/>
             <div class="profile-brand-title">GÖKTÜRK DERGİSİ VE GAZETESİ</div>
-            <p>Ümit Öner Medya Grubu • Bağımsız Yerel Basın<br/>Sürüm 1.5.0</p>
+            <p>Ümit Öner Medya Grubu • Bağımsız Yerel Basın<br/>Sürüm 1.5.2</p>
           </div>
 
         </div>
@@ -4198,7 +4199,7 @@
             <div><strong>Telefon:</strong> <a href="tel:02123221545" style="color:var(--brand); text-decoration:none;">0212 322 15 45</a></div>
             <div><strong>E-Posta:</strong> <a href="mailto:info@gokturkdergisi.com" style="color:var(--brand); text-decoration:none;">info@gokturkdergisi.com</a></div>
             <div><strong>Web:</strong> <a href="https://www.gokturkdergisi.com" target="_blank" style="color:var(--brand); text-decoration:none;">www.gokturkdergisi.com</a></div>
-            <div><a href="https://gokturk-mobil-api.blithemole256.chatgpt.site/contact.html" target="_blank" rel="noopener noreferrer" style="color:var(--brand);">Yayıncı ve iletişim sayfası</a></div>
+            <div><a href="https://gokturk-app.vercel.app/contact.html" target="_blank" rel="noopener noreferrer" style="color:var(--brand);">Yayıncı ve iletişim sayfası</a></div>
           </div>
 
           <div style="margin-bottom:14px;">
@@ -4328,7 +4329,7 @@
             </div>
             <div>
               <h3 style="font-size:16px; font-weight:800; line-height:1.2;">Gizlilik ve Çerez Tercihleriniz</h3>
-              <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Google Play & 6698 KVKK Veri Güvenliği Standardı</span>
+              <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Veri kullanımı ve gizlilik tercihleri</span>
             </div>
           </div>
           <button class="sheet-close-btn" id="consent-sheet-close" onclick="closeSheet('sheet-consent')" aria-label="Kapat">
@@ -4343,7 +4344,7 @@
               <strong>Göktürk Dergisi & Gazetesi</strong> olarak kişisel verilerinizin gizliliğine ve güvenliğine azami özen göstermekteyiz. Size kesintisiz mobil deneyim sunmak, çevrimdışı haber okuma sağlamak ve uygulama tercihlerinizi saklamak için cihazınızda yerel depolama ve çerez teknolojileri kullanıyoruz.
             </p>
             <p style="font-size:11.5px; color:var(--text-muted); margin:0;">
-              Google Play Geliştirici Politikaları uyarınca; verileriniz hiçbir zaman izinsiz satılmaz veya üçüncü taraf reklam takipçileriyle paylaşılmaz.
+              İsteğe bağlı kullanım ölçümünü ve bildirim tercihlerinizi buradan yönetebilirsiniz. Ayrıntılar gizlilik politikasında yer alır.
             </p>
           </div>
 
@@ -4386,7 +4387,7 @@
               </div>
               <div style="flex-shrink:0; padding-top:2px;">
                 <label class="ios-switch">
-                  <input type="checkbox" id="consent-toggle-analytics" />
+                  <input type="checkbox" id="consent-toggle-analytics" aria-label="Performans ve okunma analitiği" />
                   <span class="ios-slider"></span>
                 </label>
               </div>
@@ -4404,7 +4405,7 @@
               </div>
               <div style="flex-shrink:0; padding-top:2px;">
                 <label class="ios-switch">
-                  <input type="checkbox" id="consent-toggle-notif" checked />
+                  <input type="checkbox" id="consent-toggle-notif" aria-label="Uygulama içi duyurular" checked />
                   <span class="ios-slider"></span>
                 </label>
               </div>
@@ -4493,7 +4494,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               <span>Yerel Önbelleği ve Geçmişi Temizle</span>
             </button>
-            <a href="https://gokturk-mobil-api.blithemole256.chatgpt.site/privacy.html" target="_blank" rel="noopener noreferrer" class="pharmacy-action-btn map" style="display:flex; width:100%; padding:10px;">
+            <a href="https://gokturk-app.vercel.app/privacy.html" target="_blank" rel="noopener noreferrer" class="pharmacy-action-btn map" style="display:flex; width:100%; padding:10px;">
               <span>Resmi Gizlilik Politikası ve KVKK Metni (Tam Sayfa)</span>
             </a>
           </div>
@@ -5199,24 +5200,9 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
   }
 ];
 
-    let DUTY_PHARMACIES = [
-      {
-        name: "Larus Eczanesi",
-        region: "Göktürk Merkez",
-        address: "Göktürk Merkez Mah. Belediye Cad. No:21/B Larus Loft",
-        phone: "+902128090776",
-        phoneFormatted: "0212 809 07 76",
-        status: "Nöbetçi"
-      },
-      {
-        name: "Güleç Eczanesi",
-        region: "Eyüpsultan",
-        address: "Alibeyköy Mah. Atatürk Cad. No:42/A",
-        phone: "+905312620992",
-        phoneFormatted: "0531 262 09 92",
-        status: "Nöbetçi"
-      }
-    ];
+    let DUTY_PHARMACIES = [];
+    let pharmacyUpdatedAt = 0;
+    let pharmacyRequest = null;
 
     /* ── APP STATE ── */
     let postsMap = new Map(); // id -> post object
@@ -5421,6 +5407,11 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       showToast('Gizlilik ve çerez tercihleriniz kaydedildi');
     }
 
+    function setInAppNotificationPreference(enabled) {
+      const saved = getStoredConsent();
+      saveConsent(saved?.version === '3.0' && saved.analytics === true, enabled);
+    }
+
     function acceptAllConsent() {
       saveConsent(true, true);
     }
@@ -5452,14 +5443,16 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       const label = document.getElementById('profile-consent-status');
       const statBox = document.getElementById('profile-stat-consent');
       const saved = getStoredConsent();
+      const noticeSwitch = document.getElementById('profile-notif-switch');
+      if (noticeSwitch) noticeSwitch.checked = !!saved?.notifications;
       if (saved && saved.accepted) {
         if (label) {
           label.textContent = `Tercihler kaydedildi • ${saved.dateStr || 'Gizlilik tercihleri'}`;
           label.style.color = 'var(--brand)';
         }
         if (statBox) {
-          statBox.textContent = 'Onaylı';
-          statBox.style.color = '#16A34A';
+          statBox.textContent = 'Kayıtlı';
+          statBox.style.color = 'var(--brand)';
         }
       } else {
         if (label) {
@@ -5655,18 +5648,24 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     async function loadWeatherAndCurrencies() {
       const datePrefix = getTodayDateStr();
       const chipEl = document.getElementById('chip-weather-text');
-      if (chipEl) chipEl.innerText = `${datePrefix} • Göktürk 16°C`;
+      if (chipEl) chipEl.innerText = `${datePrefix} • Göktürk`;
 
       // Hava Durumu
       NovaAPI.getWeather().then(weatherList => {
         if (weatherList && weatherList.length > 0) {
           const w = weatherList[0];
-          const deg = w.degree || 16;
-          const desc = w.desc || 'Parçalı Bulutlu';
+          const deg = w.degree;
+          if (deg === null || deg === undefined || String(deg).trim() === '' || !Number.isFinite(Number(deg))) return;
+          const desc = w.desc || '';
           const txt = `${datePrefix} • Göktürk ${deg}°C ${desc}`;
           if (chipEl) chipEl.innerText = txt;
         }
       }).catch(() => {});
+
+      const currencyLabel = document.getElementById('chip-currency-text');
+      if (currencyLabel) currencyLabel.innerText = 'Kur bilgisi yok';
+      const currencyWrap = document.getElementById('chip-currency');
+      if (currencyWrap) currencyWrap.onclick = () => showToast('Kur servisine ulaşılamadı.');
 
       // Kurlar (Kompakt ve estetik görünüm, tıklanınca detaylı toast)
       NovaAPI.getCurrencies().then(currencies => {
@@ -5705,23 +5704,20 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     }
 
     /* ── LIVE PHARMACIES ── */
+    function pharmacyListMarkup() {
+      const official='<a class="pro-button" href="https://www.istanbuleczaciodasi.org.tr/nobetci-eczane/" target="_blank" rel="noopener noreferrer">İstanbul Eczacı Odası listesini aç</a>';
+      if (!pharmacyUpdatedAt || Date.now()-pharmacyUpdatedAt>900000 || !DUTY_PHARMACIES.length) return '<div class="pro-card"><h3>Nöbet bilgisi doğrulanamadı</h3><p>Güncel liste alınamadı. Resmî kaynaktan nöbet tarihini kontrol edin.</p>'+official+'<button class="pro-button" onclick="loadLivePharmacies()">Yeniden dene</button></div>';
+      const time=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}).format(pharmacyUpdatedAt);
+      return '<p class="library-caption">Servisten alındı: '+escHtml(time)+'. Yola çıkmadan önce eczaneyi arayarak nöbetini teyit edin.</p>'+DUTY_PHARMACIES.map(p=>{const phone=String(p.phone||'').replace(/[^+0-9]/g,'');return '<article class="pharmacy-card"><div class="pharmacy-card-top"><div><span class="news-cat-badge">'+escHtml(p.region)+'</span><h3 class="pharmacy-name">'+escHtml(p.name)+'</h3></div><span class="pharmacy-badge">Nöbet listesi</span></div><p class="pharmacy-address">'+escHtml(p.address)+'</p><div class="pharmacy-actions">'+(phone?'<a class="pharmacy-action-btn call" href="tel:'+escHtml(phone)+'">Ara</a>':'')+'<a class="pharmacy-action-btn map" href="https://maps.google.com/?q='+encodeURIComponent(p.name+' '+p.address)+'" target="_blank" rel="noopener noreferrer">Yol tarifi</a></div></article>';}).join('')+official;
+    }
     async function loadLivePharmacies() {
-      try {
-        const list = await NovaAPI.getPharmacies();
-        if (list && list.length > 0) {
-          DUTY_PHARMACIES = list.map(item => ({
-            name: item.name || 'Nöbetçi Eczane',
-            region: item.dist || 'Göktürk / Eyüpsultan',
-            address: item.address || '',
-            phone: item.phone || '',
-            phoneFormatted: item.phone || '',
-            status: 'Nöbetçi'
-          }));
-          renderGuidePharmacies();
-        }
-      } catch (e) {
-        console.warn('Pharmacy load fallback:', e);
-      }
+      if (pharmacyRequest) return pharmacyRequest;
+      pharmacyRequest=(async()=>{
+        try {const list=await NovaAPI.getPharmacies();DUTY_PHARMACIES=(Array.isArray(list)?list:[]).filter(p=>typeof p.name==='string'&&p.name.trim()).map(p=>({name:p.name,region:p.dist||'Eyüpsultan',address:p.address||'',phone:p.phone||''}));pharmacyUpdatedAt=DUTY_PHARMACIES.length?Date.now():0;}
+        catch (_) {DUTY_PHARMACIES=[];pharmacyUpdatedAt=0;}
+        finally {pharmacyRequest=null;renderGuidePharmacies();const sheet=document.getElementById('sheet-pharmacy');if(sheet?.classList.contains('active'))document.getElementById('sheet-pharmacy-list').innerHTML=pharmacyListMarkup();}
+      })();
+      return pharmacyRequest;
     }
 
     /* ── CATEGORIES ── */
@@ -6628,33 +6624,8 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     }
 
     function renderGuidePharmacies() {
-      const container = document.getElementById('guide-section-content');
-      if (!container) return;
-      container.innerHTML = DUTY_PHARMACIES.map(p => `
-        <div class="pharmacy-card">
-          <div class="pharmacy-card-top">
-            <div>
-              <span style="font-size:10px; font-weight:800; color:var(--brand); text-transform:uppercase;">${p.region}</span>
-              <h3 class="pharmacy-name">${p.name}</h3>
-            </div>
-            <span class="pharmacy-badge">${p.status}</span>
-          </div>
-          <div class="pharmacy-address">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>${p.address}</span>
-          </div>
-          <div class="pharmacy-actions">
-            <a href="tel:${p.phone}" class="pharmacy-action-btn call">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>Ara (${p.phoneFormatted})</span>
-            </a>
-            <a href="https://maps.google.com/?q=${encodeURIComponent(p.name + ' ' + p.address)}" target="_blank" class="pharmacy-action-btn map">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-              <span>Yol Tarifi</span>
-            </a>
-          </div>
-        </div>
-      `).join('');
+      const container=document.getElementById('guide-section-content');
+      if (container) container.innerHTML=pharmacyListMarkup();
     }
 
     function renderGuideVenues() {
@@ -6911,35 +6882,10 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
     }
 
     function openPharmacySheet() {
-      const list = document.getElementById('sheet-pharmacy-list');
-      if (list) {
-        list.innerHTML = DUTY_PHARMACIES.map(p => `
-          <div class="pharmacy-card">
-            <div class="pharmacy-card-top">
-              <div>
-                <span style="font-size:10px; font-weight:800; color:var(--brand); text-transform:uppercase;">${p.region}</span>
-                <h4 class="pharmacy-name">${p.name}</h4>
-              </div>
-              <span class="pharmacy-badge">${p.status}</span>
-            </div>
-            <div class="pharmacy-address">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>${p.address}</span>
-            </div>
-            <div class="pharmacy-actions">
-              <a href="tel:${p.phone}" class="pharmacy-action-btn call">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>Ara (${p.phoneFormatted})</span>
-              </a>
-              <a href="https://maps.google.com/?q=${encodeURIComponent(p.name + ' ' + p.address)}" target="_blank" class="pharmacy-action-btn map">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                <span>Yol Tarifi</span>
-              </a>
-            </div>
-          </div>
-        `).join('');
-      }
+      const list=document.getElementById('sheet-pharmacy-list');
+      if (list) list.innerHTML=pharmacyListMarkup();
       openSheet('sheet-pharmacy');
+      if (!pharmacyUpdatedAt || Date.now()-pharmacyUpdatedAt>900000) void loadLivePharmacies();
     }
 
     function openVenueSheet() {
@@ -7384,14 +7330,14 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       if (savedTheme === 'dark') {
         document.body.classList.add('dark');
         const m = document.getElementById('meta-theme-color');
-        if (m) m.setAttribute('content', '#141715');
+        if (m) m.setAttribute('content', '#141917');
         const sw = document.getElementById('theme-switch-input');
         if (sw) sw.checked = true;
         updateThemeIcons(true);
       } else {
         document.body.classList.remove('dark');
         const m = document.getElementById('meta-theme-color');
-        if (m) m.setAttribute('content', '#f6f5f1');
+        if (m) m.setAttribute('content', '#f7f7f4');
         const sw = document.getElementById('theme-switch-input');
         if (sw) sw.checked = false;
         updateThemeIcons(false);
@@ -7403,7 +7349,7 @@ window.GOKTURK_STORIES = GOKTURK_STORIES;
       const isDark = document.body.classList.toggle('dark');
       localStorage.setItem('gokturk_theme', isDark ? 'dark' : 'light');
       const m = document.getElementById('meta-theme-color');
-      if (m) m.setAttribute('content', isDark ? '#141715' : '#f6f5f1');
+      if (m) m.setAttribute('content', isDark ? '#141917' : '#f7f7f4');
       const sw = document.getElementById('theme-switch-input');
       if (sw) sw.checked = isDark;
       updateThemeIcons(isDark);

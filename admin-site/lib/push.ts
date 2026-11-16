@@ -16,8 +16,9 @@ async function accessToken(account:any){
 export async function sendPush(secret:string,row:any){
   const account=JSON.parse(secret);if(!account.project_id||!account.client_email||!account.private_key)throw Error('Firebase is not configured');
   const metadata=typeof row.metadata==='string'?JSON.parse(row.metadata):row.metadata||{};
-  const action=['news','magazine','feed','pharmacy'].includes(metadata.action)?metadata.action:'feed';
+  const action=['news','magazine','feed','pharmacy','events'].includes(metadata.action)?metadata.action:'feed';
+  const category=['breaking','events','magazine','pharmacy'].includes(metadata.push_topic)?metadata.push_topic:action==='magazine'?'magazine':action==='pharmacy'?'pharmacy':action==='events'?'events':'breaking';
   const token=await accessToken(account);
-  const res=await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(account.project_id)}/messages:send`,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:{topic:'gokturk_public',notification:{title:String(row.title).slice(0,120),body:String(row.body||'').slice(0,500)},data:{action,news_id:String(metadata.news_id||''),record_id:String(row.id)},android:{priority:'HIGH',ttl:'86400s',notification:{channel_id:'gokturk_news',icon:'ic_stat_news'}},apns:{headers:{'apns-push-type':'alert','apns-priority':'10'},payload:{aps:{sound:'default'}}}}}),signal:AbortSignal.timeout(15000)});
+  const res=await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(account.project_id)}/messages:send`,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:{condition:`'gokturk_public' in topics || 'gokturk_${category}' in topics`,notification:{title:String(row.title).slice(0,120),body:String(row.body||'').slice(0,500)},data:{action,news_id:String(metadata.news_id||''),record_id:String(row.id)},android:{priority:'HIGH',ttl:'86400s',notification:{channel_id:'gokturk_news',icon:'ic_stat_news'}},apns:{headers:{'apns-push-type':'alert','apns-priority':'10'},payload:{aps:{sound:'default'}}}}}),signal:AbortSignal.timeout(15000)});
   const result:any=await res.json();if(!res.ok||!result.name)throw Error('Firebase send failed');return result.name;
 }
