@@ -1,6 +1,7 @@
 import {Capacitor,registerPlugin} from '@capacitor/core';
 const messaging=registerPlugin('FirebaseMessaging');
 const androidSettings=registerPlugin('NewsNotificationSettings');
+const phoneNotifications=registerPlugin('LocalNotifications');
 const configured=Capacitor.getPlatform()==='android'?__GOKTURK_PUSH_ANDROID__:Capacitor.getPlatform()==='ios'?__GOKTURK_PUSH_IOS__:false;
 const topic='gokturk_public';
 const categories=['breaking','events','magazine','pharmacy'];
@@ -56,9 +57,26 @@ function openTarget(notification){
   };
   if(document.readyState==='complete')run();else window.addEventListener('load',run,{once:true});
 }
+const foregroundMessages=new Set();
+async function showForegroundNotification(notification){
+  // Android's legacy FCM notification payload is only auto-displayed in the background.
+  // iOS presentationOptions already handles foreground alerts natively.
+  if(Capacitor.getPlatform()!=='android'||document.visibilityState!=='visible')return;
+  if(!(await status()).active)return;
+  const key=String(notification?.id||notification?.data?.record_id||'');
+  if(key&&foregroundMessages.has(key))return;
+  if(key){foregroundMessages.add(key);if(foregroundMessages.size>100)foregroundMessages.delete(foregroundMessages.values().next().value);}
+  let hash=0;for(const char of key||String(Date.now()))hash=(Math.imul(hash,31)+char.charCodeAt(0))|0;
+  // Reminders use positive IDs; keep immediate push alerts in a separate signed-int range.
+  const id=-1-(hash>>>1);
+  try{
+    await phoneNotifications.schedule({notifications:[{id,title:String(notification?.title||'Yeni bildirim').slice(0,120),body:String(notification?.body||'').slice(0,500),channelId:'gokturk_news',smallIcon:'ic_stat_news',extra:{gokturkPush:true,data:notification?.data||{}}}]});
+  }catch(error){if(key)foregroundMessages.delete(key);throw error;}
+}
 if(configured){
   messaging.addListener('notificationActionPerformed',event=>openTarget(event.notification)).catch(()=>{});
-  messaging.addListener('notificationReceived',event=>{if(document.visibilityState==='visible')window.showToast?.(event.notification?.title||'Yeni bildirim');window.GokturkControl?.refresh();}).catch(()=>{});
+  messaging.addListener('notificationReceived',event=>{if(document.visibilityState==='visible')window.showToast?.(event.notification?.title||'Yeni bildirim');window.GokturkControl?.refresh();return showForegroundNotification(event.notification).catch(()=>{});}).catch(()=>{});
+  if(Capacitor.getPlatform()==='android')phoneNotifications.addListener('localNotificationActionPerformed',event=>{if(event.notification?.extra?.gokturkPush===true)openTarget({data:event.notification.extra.data});}).catch(()=>{});
   messaging.addListener('tokenReceived',()=>{if(localStorage.getItem('gokturk_push_opt_in')==='true')applyTopics().catch(()=>{});}).catch(()=>{});
   const restore=async()=>{if(localStorage.getItem('gokturk_push_opt_in')!=='true')return;try{const permission=await messaging.checkPermissions();if(permission.receive==='granted'){await messaging.getToken();await applyTopics();}}catch{}};
   void restore();document.addEventListener('visibilitychange',()=>{if(!document.hidden)void restore();});

@@ -15,7 +15,7 @@ npm run open:ios
 
 Xcode'da **App** şemasını ve bir iPhone simülatörünü seçip Run'a basın. Gerçek iPhone için **Signing & Capabilities → Team** alanında kendi Apple geliştirici takımınızı seçin. İmza veya takım bilgisi kaynak koduna eklenmemiştir.
 
-`npm run sync:ios` her web değişikliğinden sonra yeniden çalıştırılmalıdır. Güncel iOS sürüm bilgileri Android ile aynı: **1.5.2 (17)**. Uygulama API adresi `https://gokturk-app.vercel.app/api/mobile` olarak hazırlanır.
+`npm run sync:ios` her web değişikliğinden sonra yeniden çalıştırılmalıdır. Güncel iOS sürüm bilgileri Android ile aynı: **1.5.3 (18)**. Uygulama API adresi `https://gokturk-app.vercel.app/api/mobile` olarak hazırlanır.
 
 ### Firebase ve telefon bildirimleri
 

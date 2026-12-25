@@ -54,6 +54,12 @@ assert.ok(!/path:\s*"[A-Za-z]:|path:\s*"\/Users\//.test(spm), 'SPM contains an a
 for (const file of ['index.html', 'assets/editorial.css', 'assets/reading.css', 'assets/reader.js', 'assets/audio.css', 'assets/audio.js', 'assets/interaction.js', 'assets/native.js', 'assets/admin-config.js', 'assets/admin-bridge.js', 'assets/splash.css', 'assets/brand-mark.svg', 'assets/brand-mark-dark.svg']) {
   assert.equal(await read(`www/${file}`), await read(`ios/App/App/public/${file}`), `${file} is out of sync`);
 }
+for (const sheet of ['responsive', 'mobile-polish', 'store-theme']) {
+  const file = `assets/${sheet}.css`;
+  const source = await read(file);
+  assert.equal(await read(`www/${file}`), source, `Rebuild www/${file}`);
+  assert.equal(await read(`ios/App/App/public/${file}`), source, `Sync iOS ${file}`);
+}
 const html = await read('index.html');
 for (const [, script] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) new Function(script);
 new Function(await read('assets/native.js'));

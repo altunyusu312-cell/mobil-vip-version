@@ -1,6 +1,6 @@
 # Göktürk Dergisi — tüm proje
 
-Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel Android sürümü 1.5.2 (17), minimum Android 7.0 / API 24, hedef API 36. Mobil servis Vercel'e taşındı; ayrıntılar [VERCEL-TASIMA-1.5.2.md](VERCEL-TASIMA-1.5.2.md) içindedir. Önceki tema ve mağaza incelemesi MOBIL-INCELEME-1.5.1.md içindedir.
+Android ve iOS sürüm kaynakları, mobil web arayüzü, özel yönetim paneli ve mobil API bu depoda birlikte tutulur. Güncel Android sürümü 1.5.3 (18), minimum Android 7.0 / API 24, hedef API 36. Mobil servis Vercel'e taşındı; ayrıntılar [VERCEL-TASIMA-1.5.2.md](VERCEL-TASIMA-1.5.2.md) içindedir. Önceki tema ve mağaza incelemesi MOBIL-INCELEME-1.5.1.md içindedir.
 
 Mobil uygulamadaki Göktürk Kelime; günlük Türkçe kelime oyunu, sınırsız alıştırma, zor mod, ipuçları ve cihazda saklanan istatistikler sunar. Kullanım ve doğrulama bilgileri [kelime oyunu rehberinde](WORDLE-KULLANIM.md) bulunur.
 

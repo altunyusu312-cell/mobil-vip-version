@@ -25,4 +25,4 @@ async function reconcile(events){return serial(async()=>{
  });}
 async function clear(){return serial(async()=>{const rows=read();if(native&&rows.length)await LocalNotifications.cancel({notifications:rows.map(r=>({id:r.id}))});localStorage.removeItem(key);});}
 window.GokturkReminders={native,schedule,cancel,pending,reconcile,clear};
-if(native)void LocalNotifications.addListener('localNotificationActionPerformed',()=>{if(typeof window.switchNavTab==='function'){window.switchNavTab('guide');window.switchGuideTab('events');}else window.addEventListener('load',()=>{window.switchNavTab?.('guide');window.switchGuideTab?.('events');},{once:true});});
+if(native)void LocalNotifications.addListener('localNotificationActionPerformed',event=>{if(event.notification?.extra?.gokturkPush===true)return;if(typeof window.switchNavTab==='function'){window.switchNavTab('guide');window.switchGuideTab('events');}else window.addEventListener('load',()=>{window.switchNavTab?.('guide');window.switchGuideTab?.('events');},{once:true});});

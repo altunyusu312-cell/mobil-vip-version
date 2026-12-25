@@ -15,7 +15,7 @@ async function setup({permission='granted',enabled=true,optedIn=true,tokenFails=
   };
   const settings={status:async()=>{calls.push('channel');return {enabled};},openSettings:async()=>calls.push('settings')};
   const context=vm.createContext({
-    Capacitor:{getPlatform:()=> 'android'},registerPlugin:name=>name==='FirebaseMessaging'?messaging:settings,
+    Capacitor:{getPlatform:()=> 'android'},registerPlugin:name=>name==='FirebaseMessaging'?messaging:name==='LocalNotifications'?{addListener:async()=>{}}:settings,
     __GOKTURK_PUSH_ANDROID__:true,__GOKTURK_PUSH_IOS__:false,
     localStorage:{getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)},
     window:{},document:{addEventListener:()=>{}},
